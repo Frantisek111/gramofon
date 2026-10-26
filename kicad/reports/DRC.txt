@@ -1,0 +1,21 @@
+** Drc report for Gramofon.kicad_pcb **
+** Created on 2026-10-26T07:58:22 **
+** Report includes: Errors, Warnings **
+
+** Found 1 DRC violations **
+[lib_footprint_mismatch]: Pouzdro 'Local_RaspberryPi_Pico_Common_THT' neodpovídá kopii v knihovně 'Gramofon'
+    Local override; warning
+    @(94.0000 mm, 52.0000 mm): Footprint U1
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
