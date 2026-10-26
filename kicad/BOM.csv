@@ -1,0 +1,64 @@
+﻿Reference,Value,Footprint,Section
+J1,12V INPUT,"Gramofon:Local_TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",Power
+F1,PTC 2A / 30V,Gramofon:Local_Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder,Power
+D3,SMBJ15A,Gramofon:Local_D_SMB,Power
+D1,SS34,Gramofon:Local_D_SMA,Power
+C1,470u / 35V LOW ESR,Gramofon:Local_CP_Radial_D10.0mm_P5.00mm,Power
+C2,100n / 50V,Gramofon:Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Power
+NT1,STAR AT C1,Gramofon:Local_NetTie-4_SMD_Pad2.0mm,Power
+U2,R-78E5.0-1.0,Gramofon:Local_R78E_1A,Power
+C3,10u / 35V,Gramofon:Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Power
+C4,10u / 10V,Gramofon:Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Power
+C5,100n / 25V,Gramofon:Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Power
+D2,1N5819,Gramofon:Local_D_DO-41_SOD81_P7.62mm_Horizontal,Power
+J9,AMP 12V,"Gramofon:Local_TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",Power
+J11,TB6600 POWER,Gramofon:Local_Solder_2,Power
+C6,100u / 35V,Gramofon:Local_CP_Radial_D6.3mm_P2.50mm,Power
+C7,100n / 50V,Gramofon:Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Power
+U1,Raspberry Pi Pico 2 / SOCKETS,Gramofon:Local_RaspberryPi_Pico_Common_THT,Controller
+J10,EXPANSION,Gramofon:Local_PinHeader_1x06_P2.54mm_Vertical,Controller
+J2,TB6600 CONTROL,Gramofon:Local_Solder_6,Driver_UI
+Q1,MMBT3904,Gramofon:Local_SOT-23,Driver_UI
+R1,1k,Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Driver_UI
+R4,100k,Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Driver_UI
+Q2,MMBT3904,Gramofon:Local_SOT-23,Driver_UI
+R2,1k,Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Driver_UI
+R5,100k,Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Driver_UI
+Q3,MMBT3904,Gramofon:Local_SOT-23,Driver_UI
+R3,1k,Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Driver_UI
+R6,100k,Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Driver_UI
+R7,10k,Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Driver_UI
+J3,AS5600,Gramofon:Local_JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,Driver_UI
+J4,GC9A01 SPI,Gramofon:Local_JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical,Driver_UI
+J5,BUTTONS,Gramofon:Local_JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,Driver_UI
+R8,1k,Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Driver_UI
+C8,100n / 25V,Gramofon:Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Driver_UI
+R9,1k,Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Driver_UI
+C9,100n / 25V,Gramofon:Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Driver_UI
+R10,1k,Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Driver_UI
+C10,100n / 25V,Gramofon:Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Driver_UI
+R11,3k3 / OMIT IF ON MODULE,Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Driver_UI
+R12,3k3 / OMIT IF ON MODULE,Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Driver_UI
+C11,100n / 25V,Gramofon:Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Driver_UI
+R13,47R / 0.25W,Gramofon:Local_R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,Audio
+C12,220u / 25V,Gramofon:Local_CP_Radial_D8.0mm_P3.50mm,Audio
+R14,100k,Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Audio
+R15,100k,Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Audio
+C13,100u / 16V,Gramofon:Local_CP_Radial_D6.3mm_P2.50mm,Audio
+U3,TL072CP / DIP SOCKET,Gramofon:Local_DIP-8_W7.62mm_Socket_LongPads,Audio
+C14,100n / 25V,Gramofon:Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Audio
+R16,4M7,Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Audio
+C15,100n FILM,Gramofon:Local_C_Rect_L7.2mm_W2.5mm_P5.00mm,Audio
+R17,0R,Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Audio
+R18,0R,Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Audio
+J6,CERAMIC CARTRIDGE,Gramofon:Local_JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,Audio
+C16,10u / 25V,Gramofon:Local_CP_Radial_D6.3mm_P2.50mm,Audio
+J7,VOLUME,Gramofon:Local_JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,Audio
+R19,100R,Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Audio
+J8,AMP SIGNAL,Gramofon:Local_JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Audio
+TP1,12V,Gramofon:Local_TestPoint_Pad_D2.0mm,Power
+TP2,5V,Gramofon:Local_TestPoint_Pad_D2.0mm,Power
+TP3,3V3,Gramofon:Local_TestPoint_Pad_D2.0mm,Power
+TP4,PGND,Gramofon:Local_TestPoint_Pad_D2.0mm,Power
+TP5,VBIAS,Gramofon:Local_TestPoint_Pad_D2.0mm,Audio
+TP6,BUF_OUT,Gramofon:Local_TestPoint_Pad_D2.0mm,Audio

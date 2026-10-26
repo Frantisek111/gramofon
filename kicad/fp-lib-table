@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "Gramofon")(type "KiCad")(uri "${KIPRJMOD}/Gramofon.pretty")(options "")(descr "Project footprints")))

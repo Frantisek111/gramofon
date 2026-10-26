@@ -1,0 +1,5 @@
+﻿Reference,Part,Quantity per PCB,Reason
+U1,Raspberry Pi Pico 2,1,Socketed module; install after power checks
+U1,"Female header 1x20, pitch 2.54mm",2,One PCB footprint represents two separate sockets
+U3,"DIP-8 socket, width 7.62mm",1,Socketed TL072 requested
+U3,TL072CP DIP-8,1,Insert into socket after power checks
