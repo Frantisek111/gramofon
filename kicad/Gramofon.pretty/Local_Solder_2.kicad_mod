@@ -1,0 +1,92 @@
+(footprint "Local_Solder_2"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "J11"
+		(at 0 -3 0)
+		(layer "F.SilkS")
+		(uuid "d589ef1a-591c-48c9-a91d-b21a97cffbc2")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.13)
+			)
+		)
+	)
+	(property "Value" "TB6600 POWER"
+		(at 0 4 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f89cb2ec-be0e-40ef-9190-181597e1c842")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "41023e6f-c2e2-42ab-ba73-f12b20cd8a17")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1ceb4666-5885-4467-9bd8-b68792102fe5")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -2.5 -2.5)
+		(end 7.58 2.5)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "e0627b55-4e93-4e8e-bfae-e3412a395eb7")
+	)
+	(fp_rect
+		(start -2 -2)
+		(end 7.08 2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "1cabed81-d744-4884-b2be-bf4c148cadc9")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 2.8 2.8)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "3d287049-0e7b-488d-8ccf-fe4f0991554b")
+	)
+	(pad "2" thru_hole circle
+		(at 5.08 0)
+		(size 2.8 2.8)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ef8ecc97-735a-4a2d-8243-368f41b55b8f")
+	)
+	(embedded_fonts no)
+)
