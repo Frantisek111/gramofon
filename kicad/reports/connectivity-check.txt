@@ -1,0 +1,2 @@
+All 191 schematic pins agree with PCB net names, including explicit no-connects.
+100 x 80 mm outline; mounting centers 4 mm from each corner.
