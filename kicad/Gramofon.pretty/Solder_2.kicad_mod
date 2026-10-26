@@ -1,0 +1,8 @@
+(footprint "Solder_2" (version 20241229) (generator pcbnew) (layer "F.Cu") (attr through_hole)
+(property "Reference" "REF**" (at 0 -3) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
+(property "Value" "Solder_2" (at 0 4) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+(pad "1" thru_hole rect (at 0.0 0) (size 2.8 2.8) (drill 1.2) (layers "*.Cu" "*.Mask"))
+(pad "2" thru_hole circle (at 5.08 0) (size 2.8 2.8) (drill 1.2) (layers "*.Cu" "*.Mask"))
+(fp_rect (start -2 -2) (end 7.08 2) (stroke (width 0.12) (type solid)) (fill none) (layer "F.SilkS"))
+(fp_rect (start -2.5 -2.5) (end 7.58 2.5) (stroke (width 0.12) (type solid)) (fill none) (layer "F.CrtYd"))
+)
