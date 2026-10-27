@@ -68,7 +68,7 @@ two('R13','47R / 0.25W','12V','VA',(96,108),'Audio',fp='Resistor_SMD:R_1206_3216
 two('C12','220u / 25V','VA','AGND',(99,115),'Audio',fp='Capacitor_THT:CP_Radial_D8.0mm_P3.50mm',kind='cp')
 two('R14','100k','VA','VBIAS',(106,110),'Audio')
 two('R15','100k','VBIAS','AGND',(110,115),'Audio',angle=90)
-two('C13','100u / 16V','VBIAS','AGND',(106,122),'Audio',fp=CP,kind='cp')
+two('C13','100u / 35V','VBIAS','AGND',(106,122),'Audio',fp=CP,kind='cp')
 add('U3','TL072CP / DIP SOCKET','Package_DIP:DIP-8_W7.62mm_Socket_LongPads',['FOLLOW','FOLLOW','AUDIO_IN','AGND','VBIAS','UNUSED_FB','UNUSED_FB','VA'],(119,111),'Audio',names={'1':'OUT_A','2':'IN_A-','3':'IN_A+','4':'V-','5':'IN_B+','6':'IN_B-','7':'OUT_B','8':'V+'})
 two('C14','100n / 25V','VA','AGND',(123,107),'Audio')
 two('R16','4M7','AUDIO_IN','VBIAS',(115,116),'Audio',angle=90)
@@ -80,7 +80,7 @@ two('C16','10u / 25V','FOLLOW','BUF_OUT',(119,104),'Audio',fp=CP,kind='cp',angle
 add('J7','VOLUME',jst(3),['BUF_OUT','WIPER','AGND'],(119,125),'Audio')
 two('R19','100R','WIPER','AMP_IN',(96,123),'Audio')
 add('J8','AMP SIGNAL',jst(2),['AMP_IN','AGND'],(86,123),'Audio')
-for i,(net,x,y) in enumerate([('12V',74,104),('5V',85,80),('3V3',116,83),('PGND',79,109),('VBIAS',112,121),('BUF_OUT',116,104)],1):
+for i,(net,x,y) in enumerate([('12V',74,104),('5V',85,80),('3V3',116,83),('PGND',79,109),('VBIAS',112,121),('BUF_OUT',116,104),('AGND',100,126)],1):
     add(f'TP{i}',net,'TestPoint:TestPoint_Pad_D2.0mm',[net],(x,y),'Power' if i<5 else 'Audio')
 
 reposition={'J2':(59,59),'J11':(57,80),'C6':(65,85),'C7':(65,89),
