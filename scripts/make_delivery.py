@@ -7,6 +7,9 @@ files+=list((out/'Gramofon.pretty').glob('*.kicad_mod'))
 files+=[out/'reports'/n for n in reports]
 files+=list((out/'fabrication').iterdir())
 with ZipFile(root/'Gramofon_KiCad_revA.zip','w',ZIP_DEFLATED) as z:
+    for name in ['README.md','BUILD_GUIDE.md']:
+        text=(root/name).read_text(encoding='utf-8-sig').replace('kicad/','Gramofon/')
+        z.writestr(name,text)
     for path in files:z.write(path,'Gramofon/'+path.relative_to(out).as_posix())
     for path in (root/'scripts').glob('*.py'):z.write(path,'scripts/'+path.name)
 with ZipFile(root/'Gramofon_Gerber_revA.zip','w',ZIP_DEFLATED) as z:
