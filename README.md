@@ -1,48 +1,42 @@
 # Gramofon
 
+A turntable controller PCB using Raspberry Pi Pico 2, an external TB6600 stepper driver, and a TL072 audio buffer. Hardware revision A, designed in KiCad 10.
 
-Řídicí PCB gramofonu s Raspberry Pi Pico 2, externím driverem TB6600 a analogovým předzesilovačem s TL072. Hardware revize A, KiCad 10.
+**Start here: [step-by-step build guide](BUILD_GUIDE.md).**
 
+This is a first hardware prototype and has not been physically tested. **Application firmware and a complete mechanical design are not included.** Assembling the PCB alone does not produce a working turntable.
 
-## Projekt
+## Parts and shopping list
 
+**[Open the Google Sheets shopping list](https://docs.google.com/spreadsheets/d/1anCTLmXJGgF5NY_hbknKv2t75n0XsbWzQaYSRynuCXE/edit).**
 
-- [KiCad projekt](kicad/Gramofon.kicad_pro)
-- [Zapojení, napájení a pokyny pro oživení](kicad/README_CS.md)
-- [Schéma v PDF](kicad/reports/Schematic.pdf)
-- [Výrobní Gerbery a vrtání](kicad/fabrication/)
-- [Kompletní projekt ZIP](Gramofon_KiCad_revA.zip)
-- [Gerbery ZIP](Gramofon_Gerber_revA.zip)
+- **Shopping list:** overall project shopping list.
+- **JLCPCB - Parts:** full assembly BOM, LCSC codes, and quantities for one or five boards.
+- **Home assembly:** sockets, Pico 2, and TL072 to buy separately.
+- **JLCPCB - Order:** recorded quotation and cost breakdown.
 
+JLCPCB assembles 52 components per board. Home assembly adds two 1×20 female headers (2.54 mm pitch), Pico 2, a DIP-8 socket (7.62 mm width), and TL072CP. The driver, motor, display, encoder module, amplifier, controls, and wiring are external.
 
-Deska má 100 × 80 mm, dvě vrstvy, tloušťku 1,6 mm, měď 1 oz a čtyři montážní otvory pro M3. TB6600 se připojuje kabely k pájecím otvorům. Napájení 12 V převádí na 5 V RECOM R-78E5.0-1.0.
+## Project files
 
+- [KiCad project](kicad/Gramofon.kicad_pro)
+- [Hardware reference and connector pinout](kicad/README.md)
+- [Schematic PDF](kicad/reports/Schematic.pdf)
+- [Gerbers and drill files](kicad/fabrication/)
+- [Selected JLCPCB BOM](kicad/JLCPCB_BOM_selected.csv)
+- [Selected JLCPCB placement file](kicad/JLCPCB_CPL_selected.csv)
+- [Home assembly parts](kicad/JLCPCB_hand_solder.csv)
+- [Assembly selection notes](kicad/JLCPCB_selection_notes.md)
+- [Complete KiCad package](Gramofon_KiCad_revA.zip)
+- [Manufacturing ZIP](Gramofon_Gerber_revA.zip)
 
-## Osazení
+The board is 100 × 80 mm, two-layer FR-4, 1.6 mm thick, with 1 oz copper and four M3 mounting holes. The external TB6600 connects through solder holes. A RECOM R-78E5.0-1.0 converts the 12 V input to 5 V.
 
-- **[Nákupní seznam a součástky v Google tabulce](https://docs.google.com/spreadsheets/d/1anCTLmXJGgF5NY_hbknKv2t75n0XsbWzQaYSRynuCXE/edit)** — list `JLCPCB – součástky` obsahuje celý kusovník s LCSC kódy a počty pro 1 i 5 desek, list `Doma – osazení` díly k samostatnému nákupu a list `JLCPCB – objednávka` cenový přehled. Původní nákupní seznam je v listu `List 1`.
+## Verification and tools
 
+The recorded KiCad checks found no ERC errors, no DRC errors, and no unrouted connections. One local Pico footprint mismatch warning remains; see [reports](kicad/reports/). These checks do not replace prototype testing.
 
-- [Vybrané součástky JLCPCB](kicad/JLCPCB_BOM_selected.csv)
-- [Pozice a opravené rotace pro JLCPCB](kicad/JLCPCB_CPL_selected.csv)
-- [Díly pro domácí osazení](kicad/JLCPCB_hand_solder.csv)
-- [Poznámky k výběru součástek](kicad/JLCPCB_selection_notes.md)
+The scripts directory contains design and export utilities. **Running build_board.py overwrites the finished PCB with the initial unrouted layout.** These scripts are not required to open or edit the finished KiCad project.
 
-
-JLCPCB osazuje 52 součástek na desku. Doma se doplní dvě dutinkové lišty 1×20 / 2,54 mm, Pico 2, patice DIP-8 / 7,62 mm a TL072CP. Externí moduly, motor, ovládací prvky a kabeláž nejsou součástí osazení PCB.
-
-
-## Stav
-
-
-Návrh prošel ERC a DRC bez chyb a bez nepropojených spojů. DRC ponechává jedno upozornění na lokální footprint Pica. Výsledky jsou v [reports](kicad/reports/). Hardware zatím nebyl fyzicky otestován; před vložením modulů je nutné ověřit napájení podle dokumentace. Firmware zatím není součástí projektu.
-
-
-## Pomocné skripty
-
-
-Adresář `scripts/` obsahuje nástroje použité při návrhu a exportu. `build_board.py` vytváří výchozí **nepropojenou** desku; jeho spuštění přepíše dokončený návrh. Skripty nejsou nutné k otevření projektu v KiCadu.
-
-
-![Náhled PCB](kicad/reports/PCB-top.png)
+![PCB preview](kicad/reports/PCB-top.png)
 
