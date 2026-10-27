@@ -1,33 +1,36 @@
-# JLCPCB — vybrané součástky, 26. 10. 2026
+# JLCPCB selected parts — 26 October 2026
 
-Uložený návrh: https://cart.jlcpcb.com/smt-order/?pcbFileNo=e50290e6051b41c7871e1c4ce3379ea6
+[Saved design](https://cart.jlcpcb.com/smt-order/?pcbFileNo=e50290e6051b41c7871e1c4ce3379ea6) — access may require the original account.
 
-Na stránce je potvrzeno všech 32 řádků nahraného kusovníku, tedy **52 osazovaných součástek na jednu desku**. JLCPCB slučuje shodná katalogová čísla na 28 druhů. Současný počet je 5 osazených desek, horní strana, Standard PCBA. Odeslání objednávky ani platba nebyly provedeny.
+All 32 uploaded BOM rows were matched: **52 components per board**, grouped into 28 unique catalogue codes. The recorded configuration was five boards, top-side Standard PCBA. At the last verification on 26 October 2026, the order was in the cart and unpaid.
 
-Zobrazená nabídka: PCB 22,26 €, osazení a součástky 93,95 €, celkem **116,22 €** před dopravou a případnými daněmi. Dostupnost a cena se mohou změnit; při opakované objednávce znovu ověřit stav.
+The original quote showed PCB €22.26, assembly/components €93.95, and displayed merchandise total **€116.22**. Later, the cart showed estimated shipping €1.78 and coupon −€8.90, giving **€109.10**. Individual displayed values are rounded. Final taxes and charges require checkout confirmation. These are historical figures; stock and prices can change.
 
-## Soubory pro opakování objednávky
+## Files for repeat orders
 
-- `JLCPCB_BOM_selected.csv`: konkrétní vybraná katalogová čísla, skutečné parametry náhrad.
-- `JLCPCB_CPL_selected.csv`: souřadnice a natočení včetně úprav ověřených v náhledu JLCPCB.
-- `JLCPCB_hand_solder.csv`: díly, které se dokončí ručně.
-- `reports/JLCPCB-quote.jpg`: snímek cenového přehledu.
+- **JLCPCB_BOM_selected.csv:** selected catalogue codes and actual replacement specifications.
+- **JLCPCB_CPL_selected.csv:** placements with rotations verified in the supplier preview.
+- **JLCPCB_hand_solder.csv:** remaining home-assembly items.
+- **reports/JLCPCB-quote.jpg:** original quotation screenshot.
 
-V souřadnicích pro JLCPCB jsou Q1, Q2, Q3 otočeny o 180° vůči původnímu KiCad exportu, protože katalogový model má jinou výchozí orientaci. Stejná korekce byla provedena pro D2, aby katodový proužek mířil k VSYS (horní ploška). D1 má katodu vpravo, D3 dole. Tyto úpravy jsou také uložené přímo v návrhu JLCPCB. Samotný návrh PCB se nemění.
+Q1–Q3 are rotated 180° relative to the original KiCad export because the supplier model uses a different default orientation. D2 has the same correction so its cathode stripe faces VSYS (the upper pad). In the original top-view orientation, D1's cathode is on the right and D3's at the bottom. These corrections are also stored in the saved supplier design. The PCB itself is unchanged.
 
-**Pro nové nahrání používej dvojici souborů s příponou `_selected.csv`.** Původní `JLCPCB_BOM.csv` a `JLCPCB_CPL.csv` jsou pracovní vstupy před párováním a korekcemi. Ani souřadnicový soubor nenahrazuje kontrolu skutečného náhledu JLCPCB, protože dodavatel může změnit knihovní model.
+**Upload the pair ending in _selected.csv.** The original BOM/CPL files are working inputs from before matching and rotation corrections. Always inspect the supplier's actual preview: catalogue models may change.
 
-## Použité náhrady
+## Selected substitutions
 
-- C3: Murata 10 µF / 50 V, X5R, 0805; C4: Samsung 10 µF / 25 V, X5R, 0805. Na těchto dvou filtračních pozicích je X5R přijatelné; všechny 100nF blokovací kondenzátory zůstávají X7R / 50 V.
-- C13: stejných 100 µF / 35 V jako C6; vyšší napěťová rezerva, shodný průměr a rozteč.
-- C16: 10 µF / 50 V, průměr 6,3 mm a rozteč 2,5 mm.
-- J1/J9: WJ500V-5.08-2P, C8465. Ověřen výkres výrobce: rozteč 5,08 mm, doporučené otvory 1,2 mm proti otvorům 1,3 mm na PCB, tělo přibližně 10,16 × 10 mm. Výška je přibližně 14 mm nad deskou.
-- J3–J8: skutečné JST-XH konektory bez přídavných polohovacích kolíků. Označení AS5600/GC9A01 v původním kusovníku popisuje účel konektoru, nikoli osazovaný integrovaný obvod či displej.
-- F1: BSMD1812-200-30V, skutečně 2 A hold / 30 V, C960026.
+- C3: Murata 10 µF / 50 V, X5R, 0805; C4: Samsung 10 µF / 25 V, X5R, 0805. X5R was selected for these filtering positions. All 100 nF decoupling capacitors remain X7R / 50 V.
+- C13: 100 µF / 35 V, identical to C6; higher voltage rating with matching diameter/pitch.
+- C16: 10 µF / 50 V, 6.3 mm diameter, 2.5 mm lead pitch.
+- J1/J9: WJ500V-5.08-2P, C8465. Manufacturer drawing checked: 5.08 mm pitch, recommended 1.2 mm holes versus 1.3 mm PCB holes, body about 10.16 × 10 mm, height about 14 mm above the board.
+- J3–J8: JST-XH connectors without additional locating posts. AS5600/GC9A01 labels in the original BOM describe connector purpose, not an assembled sensor/display module.
+- F1: BSMD1812-200-30V, genuine 2 A hold / 30 V, C960026.
 
-## Domácí dokončení
+## Home assembly
 
-Na každou desku: dvě samostatné dutinkové lišty 1×20 / 2,54 mm pro Pico, Pico 2, patice DIP-8 / 7,62 mm a TL072CP. Na PCB představuje dvojici lišt jediná reference U1, kterou nelze prostě osadit jedním katalogovým konektorem. TL072 má podle zadání zůstat v patici. Tyto položky byly proto z automatického osazení vynechány; nejde o tvrzení, že se samostatně neprodávají.
+Per board: two separate 1×20 female headers at 2.54 mm pitch, Pico 2, a DIP-8 socket of 7.62 mm width, and TL072CP. U1 represents two physical sockets under one reference. TL072 is intentionally socketed. These items were excluded from factory assembly for that reason, not because all are unavailable individually.
 
-TB6600, motor, displej, AS5600 breakout, potenciometr, tlačítka, zesilovač a kabely zůstávají externí. Pájecí otvory J2/J11, testovací plošky a měděný net-tie NT1 nejsou nakupované součástky.
+An unpinned Pico also needs matching male headers; check what the purchased module includes.
+
+TB6600, motor, display, AS5600 breakout, potentiometer, buttons, amplifier, and cables are external. J2/J11 solder holes, test pads, and the NT1 copper net tie are not purchased components.
+
