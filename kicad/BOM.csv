@@ -1,4 +1,4 @@
-﻿Reference,Value,Footprint,Section
+Reference,Value,Footprint,Section
 J1,12V INPUT,"Gramofon:Local_TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",Power
 F1,PTC 2A / 30V,Gramofon:Local_Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder,Power
 D3,SMBJ15A,Gramofon:Local_D_SMB,Power
@@ -44,7 +44,7 @@ R13,47R / 0.25W,Gramofon:Local_R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,Audio
 C12,220u / 25V,Gramofon:Local_CP_Radial_D8.0mm_P3.50mm,Audio
 R14,100k,Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Audio
 R15,100k,Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Audio
-C13,100u / 16V,Gramofon:Local_CP_Radial_D6.3mm_P2.50mm,Audio
+C13,100u / 35V,Gramofon:Local_CP_Radial_D6.3mm_P2.50mm,Audio
 U3,TL072CP / DIP SOCKET,Gramofon:Local_DIP-8_W7.62mm_Socket_LongPads,Audio
 C14,100n / 25V,Gramofon:Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Audio
 R16,4M7,Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Audio
@@ -62,3 +62,4 @@ TP3,3V3,Gramofon:Local_TestPoint_Pad_D2.0mm,Power
 TP4,PGND,Gramofon:Local_TestPoint_Pad_D2.0mm,Power
 TP5,VBIAS,Gramofon:Local_TestPoint_Pad_D2.0mm,Audio
 TP6,BUF_OUT,Gramofon:Local_TestPoint_Pad_D2.0mm,Audio
+TP7,AGND,Gramofon:Local_TestPoint_Pad_D2.0mm,Audio

@@ -1,4 +1,4 @@
-﻿Comment,Designator,Footprint,LCSC Part #
+Comment,Designator,Footprint,LCSC Part #
 12V INPUT,J1,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
 PTC 2A / 30V,F1,Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder,
 SMBJ15A,D3,D_SMB,
@@ -22,7 +22,7 @@ BUTTONS,J5,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,
 3k3 1% 0.125W,"R11,R12",0805,
 47R 1% 0.25W,R13,1206,
 220u / 25V,C12,CP_Radial_D8.0mm_P3.50mm,
-100u / 16V,C13,CP_Radial_D6.3mm_P2.50mm,
+100u / 35V,C13,CP_Radial_D6.3mm_P2.50mm,
 4M7 1% 0.125W,R16,0805,
 100n FILM,C15,C_Rect_L7.2mm_W2.5mm_P5.00mm,
 0R 1% 0.125W,"R17,R18",0805,

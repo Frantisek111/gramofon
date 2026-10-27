@@ -1,4 +1,4 @@
-# Hardware reference — revision A
+# Hardware reference — revision A.1
 
 Open **Gramofon.kicad_pro** in KiCad 10. The board is routed; the schematic contains an overview and four functional sheets. Local symbols and footprints are included. Standard 3D models come from the KiCad installation; some custom parts may not appear in the 3D preview.
 
@@ -55,11 +55,19 @@ J2 positive optocoupler inputs connect to 5 V. Q1–Q3 (MMBT3904, B/E/C = pins 1
 
 R7 pulls GP4 to 3V3. On drivers that disable the motor when the ENA optocoupler is active, this provides the default disabled state. Check ENA behaviour and minimum pulse duration for the actual driver; clones differ. Start with a conservative phase-current setting appropriate to the motor. Use hardware-timed STEP pulses such as PIO, not UART/VACTUAL. The original transmission assumption with 1/16 microstepping gives about 33.3 kHz at 33⅓ rpm; recalculate for your mechanism.
 
+## AS5600 direction pin
+
+J3 carries only 3V3, GND, SDA, and SCL. Verify the actual breakout straps the chip DIR pin to GND or its supply; do not leave DIR floating. Inspect its schematic and check continuity with power removed. Add a strap on the breakout if it has none. DIR tied to GND gives clockwise increasing angle; tied to VDD gives counterclockwise increasing angle. This is independent of the TB6600 DIR signal. The specific purchased breakout has not been inspected.
+
 ## Audio and grounding
 
 J6 is intended for a ceramic/crystal cartridge. This is not an MM/MC RIAA preamplifier. R17/R18 are specified as 0Ω mono links; alternatively populate only one channel. A different cartridge type requires circuit review.
 
 TL072 receives the 12 V branch through R13/C12. C16's positive terminal faces the TL072 output. Use a 10–50 kΩ logarithmic volume potentiometer. The external TDA2030A amplifier is powered through J9, not the 5 V regulator.
+
+C13 is **100 µF / 35 V** in the selected BOM (25 V minimum). It is across **VBIAS–AGND**, not the approximately 12 V supply. R14 || R15 = 50 kΩ, so the nominal bias time constant is 5 seconds. Keep the amplifier off/muted for about 20–25 seconds and verify VBIAS has settled before enabling audio. **J9 is unswitched and no automatic mute is fitted**; use external sequencing or the amplifier mute input. A power-up thump is possible.
+
+**TP7 is the AGND scope-ground pad** near the audio stage; TP5 measures VBIAS. TP4 remains PGND. VBIAS is not ground. Avoid using grounded instrument clips to bridge separate ground branches.
 
 PGND, MGND, DGND, and AGND join only at the NT1 copper star point near C1. Analog and digital ground pours are separate on both layers. The TL072 input has an open ground guard on both layers; the sensitive input net is approximately 8.9 mm long. Clean flux carefully.
 
@@ -77,7 +85,7 @@ If the amplifier internally connects input ground and supply ground, joining bot
 ## Recorded verification
 
 - KiCad 10.0.7: ERC 0 messages; DRC 0 errors and 0 unconnected items.
-- One **lib_footprint_mismatch** warning remains for the local Pico footprint, recorded in **reports/DRC.txt**. It is not suppressed. Pitch and pin assignment were compared; all **191 schematic pins** match the PCB, including unused pins.
+- One **lib_footprint_mismatch** warning remains for the local Pico footprint, recorded in **reports/DRC.txt**. It is not suppressed. Pitch and pin assignment were compared; all **192 schematic pins** match the PCB, including unused pins.
 - Module symbols use passive pin types; ERC cannot verify external module voltages, currents, and behaviour.
 - Placement, preview, and schematic were visually reviewed. There has been no physical prototype, audio-noise measurement, or EMC validation.
 
@@ -86,6 +94,7 @@ If the amplifier internally connects input ground and supply ground, joining bot
 - [Raspberry Pi Pico 2 datasheet](https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf)
 - [RECOM R-78E-1.0](https://recom-power.com/pdf/Innoline/R-78E-1.0.pdf)
 - [Reference TB6600 module](https://wiki.dfrobot.com/dri0043/)
+- [AS5600 datasheet](https://look.ams-osram.com/m/7059eac7531a86fd/original/AS5600-DS000365.pdf)
 - [TL072](https://www.ti.com/product/TL072)
 
 The scripts are working design/export utilities. Running **build_board.py** overwrites the PCB with an unrouted version. Edit the finished project directly for normal changes. Supplied Gerbers describe the finished board.

@@ -1,0 +1,1348 @@
+[
+  {
+    "ref": "J1",
+    "val": "12V INPUT",
+    "fp": "Gramofon:Local_TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+    "nets": {
+      "1": "VIN",
+      "2": "PGND"
+    },
+    "xy": [
+      56,
+      94
+    ],
+    "section": "Power",
+    "kind": "box",
+    "names": {},
+    "angle": 0,
+    "id": "940c8c9c-eebe-4de9-aa62-b90a6ced5e67",
+    "height": 5.08
+  },
+  {
+    "ref": "F1",
+    "val": "PTC 2A / 30V",
+    "fp": "Gramofon:Local_Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder",
+    "nets": {
+      "1": "VIN",
+      "2": "FUSED"
+    },
+    "xy": [
+      69,
+      100
+    ],
+    "section": "Power",
+    "kind": "r",
+    "names": {},
+    "angle": 90,
+    "id": "21d4df2d-baa4-4fcf-ad91-d9eb432314f9",
+    "height": 5.08
+  },
+  {
+    "ref": "D3",
+    "val": "SMBJ15A",
+    "fp": "Gramofon:Local_D_SMB",
+    "nets": {
+      "1": "FUSED",
+      "2": "PGND"
+    },
+    "xy": [
+      63,
+      105
+    ],
+    "section": "Power",
+    "kind": "d",
+    "names": {},
+    "angle": 90,
+    "id": "2d27763c-32cf-4202-9f4d-699e8b83d9e9",
+    "height": 5.08
+  },
+  {
+    "ref": "D1",
+    "val": "SS34",
+    "fp": "Gramofon:Local_D_SMA",
+    "nets": {
+      "1": "12V",
+      "2": "FUSED"
+    },
+    "xy": [
+      71,
+      94
+    ],
+    "section": "Power",
+    "kind": "d",
+    "names": {},
+    "angle": 180,
+    "id": "a74c9bf9-e1c6-4794-9477-d622649e8b22",
+    "height": 5.08
+  },
+  {
+    "ref": "C1",
+    "val": "470u / 35V LOW ESR",
+    "fp": "Gramofon:Local_CP_Radial_D10.0mm_P5.00mm",
+    "nets": {
+      "1": "12V",
+      "2": "PGND"
+    },
+    "xy": [
+      80,
+      96
+    ],
+    "section": "Power",
+    "kind": "cp",
+    "names": {},
+    "angle": 0,
+    "id": "c78486dc-1181-4d39-a76c-57ba6ea3dfd6",
+    "height": 5.08
+  },
+  {
+    "ref": "C2",
+    "val": "100n / 50V",
+    "fp": "Gramofon:Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+    "nets": {
+      "1": "12V",
+      "2": "PGND"
+    },
+    "xy": [
+      78,
+      104
+    ],
+    "section": "Power",
+    "kind": "c",
+    "names": {},
+    "angle": 0,
+    "id": "ab011cb8-2355-4842-956a-f03f67e95736",
+    "height": 5.08
+  },
+  {
+    "ref": "NT1",
+    "val": "STAR AT C1",
+    "fp": "Gramofon:Local_NetTie-4_SMD_Pad2.0mm",
+    "nets": {
+      "1": "PGND",
+      "2": "DGND",
+      "3": "AGND",
+      "4": "MGND"
+    },
+    "xy": [
+      84,
+      102
+    ],
+    "section": "Power",
+    "kind": "box",
+    "names": {},
+    "angle": 0,
+    "id": "fda86adc-595b-42d5-b98b-9f3246abc756",
+    "height": 6.35
+  },
+  {
+    "ref": "U2",
+    "val": "R-78E5.0-1.0",
+    "fp": "Gramofon:Local_R78E_1A",
+    "nets": {
+      "1": "12V",
+      "2": "DGND",
+      "3": "5V"
+    },
+    "xy": [
+      77,
+      83
+    ],
+    "section": "Power",
+    "kind": "box",
+    "names": {
+      "1": "VIN",
+      "2": "GND",
+      "3": "VOUT"
+    },
+    "angle": 0,
+    "id": "3e3496e0-02e0-4bde-afaa-a73cdab8ef80",
+    "height": 5.08
+  },
+  {
+    "ref": "C3",
+    "val": "10u / 35V",
+    "fp": "Gramofon:Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+    "nets": {
+      "1": "12V",
+      "2": "DGND"
+    },
+    "xy": [
+      72,
+      87
+    ],
+    "section": "Power",
+    "kind": "c",
+    "names": {},
+    "angle": 0,
+    "id": "17207dd7-f590-4d6f-a363-c0b1d46591dc",
+    "height": 5.08
+  },
+  {
+    "ref": "C4",
+    "val": "10u / 10V",
+    "fp": "Gramofon:Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+    "nets": {
+      "1": "5V",
+      "2": "DGND"
+    },
+    "xy": [
+      85,
+      88
+    ],
+    "section": "Power",
+    "kind": "c",
+    "names": {},
+    "angle": 0,
+    "id": "3e28bb92-9658-499c-b658-c3419954fde6",
+    "height": 5.08
+  },
+  {
+    "ref": "C5",
+    "val": "100n / 25V",
+    "fp": "Gramofon:Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+    "nets": {
+      "1": "5V",
+      "2": "DGND"
+    },
+    "xy": [
+      89,
+      88
+    ],
+    "section": "Power",
+    "kind": "c",
+    "names": {},
+    "angle": 0,
+    "id": "967d0bc4-f417-4001-b9c0-a631bb66195a",
+    "height": 5.08
+  },
+  {
+    "ref": "D2",
+    "val": "1N5819",
+    "fp": "Gramofon:Local_D_DO-41_SOD81_P7.62mm_Horizontal",
+    "nets": {
+      "1": "VSYS",
+      "2": "5V"
+    },
+    "xy": [
+      89,
+      62
+    ],
+    "section": "Power",
+    "kind": "d",
+    "names": {},
+    "angle": 270,
+    "id": "7a4270ce-5a8f-4b7b-b1cc-8c8b2ed69c61",
+    "height": 5.08
+  },
+  {
+    "ref": "J9",
+    "val": "AMP 12V",
+    "fp": "Gramofon:Local_TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+    "nets": {
+      "1": "12V",
+      "2": "PGND"
+    },
+    "xy": [
+      58,
+      115
+    ],
+    "section": "Power",
+    "kind": "box",
+    "names": {},
+    "angle": 0,
+    "id": "452741e8-77d8-4276-b285-bbce76848597",
+    "height": 5.08
+  },
+  {
+    "ref": "J11",
+    "val": "TB6600 POWER",
+    "fp": "Gramofon:Local_Solder_2",
+    "nets": {
+      "1": "12V",
+      "2": "MGND"
+    },
+    "xy": [
+      57,
+      77
+    ],
+    "section": "Power",
+    "kind": "box",
+    "names": {},
+    "angle": 0,
+    "id": "edb7026e-8dd1-49f9-8186-89691898feac",
+    "height": 5.08
+  },
+  {
+    "ref": "C6",
+    "val": "100u / 35V",
+    "fp": "Gramofon:Local_CP_Radial_D6.3mm_P2.50mm",
+    "nets": {
+      "1": "12V",
+      "2": "MGND"
+    },
+    "xy": [
+      65,
+      85
+    ],
+    "section": "Power",
+    "kind": "cp",
+    "names": {},
+    "angle": 0,
+    "id": "dc1f574a-0936-4c90-8782-6e474341903d",
+    "height": 5.08
+  },
+  {
+    "ref": "C7",
+    "val": "100n / 50V",
+    "fp": "Gramofon:Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+    "nets": {
+      "1": "12V",
+      "2": "MGND"
+    },
+    "xy": [
+      71,
+      89
+    ],
+    "section": "Power",
+    "kind": "c",
+    "names": {},
+    "angle": 0,
+    "id": "e1da7b62-c094-4ad2-945a-6700f6183296",
+    "height": 5.08
+  },
+  {
+    "ref": "U1",
+    "val": "Raspberry Pi Pico 2 / SOCKETS",
+    "fp": "Gramofon:Local_RaspberryPi_Pico_Common_THT",
+    "nets": {
+      "1": null,
+      "2": null,
+      "3": "DGND",
+      "4": "STEP",
+      "5": "DIR",
+      "6": "DISABLE",
+      "7": null,
+      "8": "DGND",
+      "9": null,
+      "10": null,
+      "11": "SDA",
+      "12": "SCL",
+      "13": "DGND",
+      "14": "BTN1",
+      "15": "BTN2",
+      "16": "BTN3",
+      "17": "GP13",
+      "18": "DGND",
+      "19": "GP14",
+      "20": "GP15",
+      "21": null,
+      "22": "LCD_CS",
+      "23": "DGND",
+      "24": "LCD_SCK",
+      "25": "LCD_MOSI",
+      "26": "LCD_DC",
+      "27": "LCD_RST",
+      "28": "DGND",
+      "29": "LCD_BL",
+      "30": null,
+      "31": "GP26",
+      "32": null,
+      "33": "DGND",
+      "34": null,
+      "35": null,
+      "36": "3V3",
+      "37": null,
+      "38": "DGND",
+      "39": "VSYS",
+      "40": null
+    },
+    "xy": [
+      94,
+      52
+    ],
+    "section": "Controller",
+    "kind": "box",
+    "names": {
+      "1": "GP0",
+      "2": "GP1",
+      "4": "GP2",
+      "5": "GP3",
+      "6": "GP4",
+      "7": "GP5",
+      "9": "GP6",
+      "10": "GP7",
+      "11": "GP8",
+      "12": "GP9",
+      "14": "GP10",
+      "15": "GP11",
+      "16": "GP12",
+      "17": "GP13",
+      "19": "GP14",
+      "20": "GP15",
+      "21": "GP16",
+      "22": "GP17",
+      "24": "GP18",
+      "25": "GP19",
+      "26": "GP20",
+      "27": "GP21",
+      "29": "GP22",
+      "31": "GP26",
+      "32": "GP27",
+      "34": "GP28",
+      "3": "GND",
+      "8": "GND",
+      "13": "GND",
+      "18": "GND",
+      "23": "GND",
+      "28": "GND",
+      "33": "GND",
+      "38": "GND",
+      "36": "3V3_OUT",
+      "39": "VSYS",
+      "40": "VBUS",
+      "37": "3V3_EN",
+      "35": "ADC_VREF",
+      "30": "RUN"
+    },
+    "angle": 0,
+    "id": "a8641b9f-4433-42d7-8583-cf3d00af87cb",
+    "height": 52.07
+  },
+  {
+    "ref": "J10",
+    "val": "EXPANSION",
+    "fp": "Gramofon:Local_PinHeader_1x06_P2.54mm_Vertical",
+    "nets": {
+      "1": "3V3",
+      "2": "DGND",
+      "3": "GP13",
+      "4": "GP14",
+      "5": "GP15",
+      "6": "GP26"
+    },
+    "xy": [
+      119,
+      82
+    ],
+    "section": "Controller",
+    "kind": "box",
+    "names": {},
+    "angle": 0,
+    "id": "f9437e91-f58f-4543-9375-c0f0f4d529eb",
+    "height": 8.89
+  },
+  {
+    "ref": "J2",
+    "val": "TB6600 CONTROL",
+    "fp": "Gramofon:Local_Solder_6",
+    "nets": {
+      "1": "5V",
+      "2": "PUL_N",
+      "3": "5V",
+      "4": "DIR_N",
+      "5": "5V",
+      "6": "ENA_N"
+    },
+    "xy": [
+      59,
+      59
+    ],
+    "section": "Driver_UI",
+    "kind": "box",
+    "names": {},
+    "angle": 0,
+    "id": "d4cbc2d7-4f25-4cd9-a023-5f583a4aa4d9",
+    "height": 8.89
+  },
+  {
+    "ref": "Q1",
+    "val": "MMBT3904",
+    "fp": "Gramofon:Local_SOT-23",
+    "nets": {
+      "1": "BASE1",
+      "2": "DGND",
+      "3": "PUL_N"
+    },
+    "xy": [
+      65,
+      65
+    ],
+    "section": "Driver_UI",
+    "kind": "box",
+    "names": {
+      "1": "B",
+      "2": "E",
+      "3": "C"
+    },
+    "angle": 0,
+    "id": "f8f1338c-1b28-426a-96a6-4ffae73053ae",
+    "height": 5.08
+  },
+  {
+    "ref": "R1",
+    "val": "1k",
+    "fp": "Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+    "nets": {
+      "1": "STEP",
+      "2": "BASE1"
+    },
+    "xy": [
+      65,
+      70
+    ],
+    "section": "Driver_UI",
+    "kind": "r",
+    "names": {},
+    "angle": 0,
+    "id": "d47b1f09-6151-4f0d-b7e8-df4b4fa7b4db",
+    "height": 5.08
+  },
+  {
+    "ref": "R4",
+    "val": "100k",
+    "fp": "Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+    "nets": {
+      "1": "BASE1",
+      "2": "DGND"
+    },
+    "xy": [
+      66,
+      73
+    ],
+    "section": "Driver_UI",
+    "kind": "r",
+    "names": {},
+    "angle": 0,
+    "id": "7e198258-2bd0-4fb6-b3db-b6fe4944a19a",
+    "height": 5.08
+  },
+  {
+    "ref": "Q2",
+    "val": "MMBT3904",
+    "fp": "Gramofon:Local_SOT-23",
+    "nets": {
+      "1": "BASE2",
+      "2": "DGND",
+      "3": "DIR_N"
+    },
+    "xy": [
+      73,
+      65
+    ],
+    "section": "Driver_UI",
+    "kind": "box",
+    "names": {
+      "1": "B",
+      "2": "E",
+      "3": "C"
+    },
+    "angle": 0,
+    "id": "28c44f93-b72a-4f23-80f4-2e2458e1cef2",
+    "height": 5.08
+  },
+  {
+    "ref": "R2",
+    "val": "1k",
+    "fp": "Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+    "nets": {
+      "1": "DIR",
+      "2": "BASE2"
+    },
+    "xy": [
+      73,
+      70
+    ],
+    "section": "Driver_UI",
+    "kind": "r",
+    "names": {},
+    "angle": 0,
+    "id": "c20144dd-f374-4932-9af0-2485446d4b9f",
+    "height": 5.08
+  },
+  {
+    "ref": "R5",
+    "val": "100k",
+    "fp": "Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+    "nets": {
+      "1": "BASE2",
+      "2": "DGND"
+    },
+    "xy": [
+      73,
+      74
+    ],
+    "section": "Driver_UI",
+    "kind": "r",
+    "names": {},
+    "angle": 0,
+    "id": "84afa91c-d96e-4dac-b42f-899ae845ee3b",
+    "height": 5.08
+  },
+  {
+    "ref": "Q3",
+    "val": "MMBT3904",
+    "fp": "Gramofon:Local_SOT-23",
+    "nets": {
+      "1": "BASE3",
+      "2": "DGND",
+      "3": "ENA_N"
+    },
+    "xy": [
+      81,
+      65
+    ],
+    "section": "Driver_UI",
+    "kind": "box",
+    "names": {
+      "1": "B",
+      "2": "E",
+      "3": "C"
+    },
+    "angle": 0,
+    "id": "4cb8b983-1ef3-477a-9164-6d8471a6f959",
+    "height": 5.08
+  },
+  {
+    "ref": "R3",
+    "val": "1k",
+    "fp": "Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+    "nets": {
+      "1": "DISABLE",
+      "2": "BASE3"
+    },
+    "xy": [
+      81,
+      70
+    ],
+    "section": "Driver_UI",
+    "kind": "r",
+    "names": {},
+    "angle": 0,
+    "id": "e6d9c94b-f301-497e-a56e-95fd01703d8a",
+    "height": 5.08
+  },
+  {
+    "ref": "R6",
+    "val": "100k",
+    "fp": "Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+    "nets": {
+      "1": "BASE3",
+      "2": "DGND"
+    },
+    "xy": [
+      81,
+      74
+    ],
+    "section": "Driver_UI",
+    "kind": "r",
+    "names": {},
+    "angle": 0,
+    "id": "c63006df-ff76-47c2-9b5a-f08c0eaaa3a3",
+    "height": 5.08
+  },
+  {
+    "ref": "R7",
+    "val": "10k",
+    "fp": "Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+    "nets": {
+      "1": "3V3",
+      "2": "DISABLE"
+    },
+    "xy": [
+      87,
+      72
+    ],
+    "section": "Driver_UI",
+    "kind": "r",
+    "names": {},
+    "angle": 0,
+    "id": "f72aabd9-4141-4934-ba99-eaeac5448dc0",
+    "height": 5.08
+  },
+  {
+    "ref": "J3",
+    "val": "AS5600",
+    "fp": "Gramofon:Local_JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+    "nets": {
+      "1": "3V3",
+      "2": "DGND",
+      "3": "SDA",
+      "4": "SCL"
+    },
+    "xy": [
+      123,
+      58
+    ],
+    "section": "Driver_UI",
+    "kind": "box",
+    "names": {},
+    "angle": 0,
+    "id": "0a7a7098-c8ce-4850-b46a-7e4c3d5008f7",
+    "height": 6.35
+  },
+  {
+    "ref": "J4",
+    "val": "GC9A01 SPI",
+    "fp": "Gramofon:Local_JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical",
+    "nets": {
+      "1": "DGND",
+      "2": "3V3",
+      "3": "LCD_SCK",
+      "4": "LCD_MOSI",
+      "5": "LCD_CS",
+      "6": "LCD_DC",
+      "7": "LCD_RST",
+      "8": "LCD_BL"
+    },
+    "xy": [
+      123,
+      70
+    ],
+    "section": "Driver_UI",
+    "kind": "box",
+    "names": {},
+    "angle": 0,
+    "id": "b212e8ee-f7e8-4be6-be48-cc6379999d6e",
+    "height": 11.43
+  },
+  {
+    "ref": "J5",
+    "val": "BUTTONS",
+    "fp": "Gramofon:Local_JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+    "nets": {
+      "1": "DGND",
+      "2": "B1_RAW",
+      "3": "B2_RAW",
+      "4": "B3_RAW"
+    },
+    "xy": [
+      131,
+      88
+    ],
+    "section": "Driver_UI",
+    "kind": "box",
+    "names": {},
+    "angle": 0,
+    "id": "7d71bccd-610b-4bd6-a798-5b0389595209",
+    "height": 6.35
+  },
+  {
+    "ref": "R8",
+    "val": "1k",
+    "fp": "Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+    "nets": {
+      "1": "B1_RAW",
+      "2": "BTN1"
+    },
+    "xy": [
+      127,
+      96
+    ],
+    "section": "Driver_UI",
+    "kind": "r",
+    "names": {},
+    "angle": 90,
+    "id": "f251a2bd-fa90-45d2-a712-8253bcb7c3eb",
+    "height": 5.08
+  },
+  {
+    "ref": "C8",
+    "val": "100n / 25V",
+    "fp": "Gramofon:Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+    "nets": {
+      "1": "BTN1",
+      "2": "DGND"
+    },
+    "xy": [
+      127,
+      101
+    ],
+    "section": "Driver_UI",
+    "kind": "c",
+    "names": {},
+    "angle": 90,
+    "id": "7de1f060-acde-4192-ac3a-f44b1c017753",
+    "height": 5.08
+  },
+  {
+    "ref": "R9",
+    "val": "1k",
+    "fp": "Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+    "nets": {
+      "1": "B2_RAW",
+      "2": "BTN2"
+    },
+    "xy": [
+      133,
+      96
+    ],
+    "section": "Driver_UI",
+    "kind": "r",
+    "names": {},
+    "angle": 90,
+    "id": "cd5a5fa2-44e5-4f84-8d8f-aeec16f07267",
+    "height": 5.08
+  },
+  {
+    "ref": "C9",
+    "val": "100n / 25V",
+    "fp": "Gramofon:Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+    "nets": {
+      "1": "BTN2",
+      "2": "DGND"
+    },
+    "xy": [
+      133,
+      101
+    ],
+    "section": "Driver_UI",
+    "kind": "c",
+    "names": {},
+    "angle": 90,
+    "id": "f3a57b3b-cc67-4491-8b9c-e810045474cf",
+    "height": 5.08
+  },
+  {
+    "ref": "R10",
+    "val": "1k",
+    "fp": "Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+    "nets": {
+      "1": "B3_RAW",
+      "2": "BTN3"
+    },
+    "xy": [
+      139,
+      96
+    ],
+    "section": "Driver_UI",
+    "kind": "r",
+    "names": {},
+    "angle": 90,
+    "id": "cfb3de32-bac2-4588-9adc-2dd68704bcf5",
+    "height": 5.08
+  },
+  {
+    "ref": "C10",
+    "val": "100n / 25V",
+    "fp": "Gramofon:Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+    "nets": {
+      "1": "BTN3",
+      "2": "DGND"
+    },
+    "xy": [
+      139,
+      101
+    ],
+    "section": "Driver_UI",
+    "kind": "c",
+    "names": {},
+    "angle": 90,
+    "id": "791e01b5-64e9-48d6-9074-d8be438f35d6",
+    "height": 5.08
+  },
+  {
+    "ref": "R11",
+    "val": "3k3 / OMIT IF ON MODULE",
+    "fp": "Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+    "nets": {
+      "1": "3V3",
+      "2": "SDA"
+    },
+    "xy": [
+      123,
+      63
+    ],
+    "section": "Driver_UI",
+    "kind": "r",
+    "names": {},
+    "angle": 0,
+    "id": "02b2fa0d-89ed-42b5-a439-de2e86d49590",
+    "height": 5.08
+  },
+  {
+    "ref": "R12",
+    "val": "3k3 / OMIT IF ON MODULE",
+    "fp": "Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+    "nets": {
+      "1": "3V3",
+      "2": "SCL"
+    },
+    "xy": [
+      133,
+      63
+    ],
+    "section": "Driver_UI",
+    "kind": "r",
+    "names": {},
+    "angle": 0,
+    "id": "605053fb-aca4-4ffb-af4a-8b41c6a31dc0",
+    "height": 5.08
+  },
+  {
+    "ref": "C11",
+    "val": "100n / 25V",
+    "fp": "Gramofon:Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+    "nets": {
+      "1": "3V3",
+      "2": "DGND"
+    },
+    "xy": [
+      127,
+      80
+    ],
+    "section": "Driver_UI",
+    "kind": "c",
+    "names": {},
+    "angle": 0,
+    "id": "68038495-c2bb-4965-b2b9-cefee504ba07",
+    "height": 5.08
+  },
+  {
+    "ref": "R13",
+    "val": "47R / 0.25W",
+    "fp": "Gramofon:Local_R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "nets": {
+      "1": "12V",
+      "2": "VA"
+    },
+    "xy": [
+      96,
+      108
+    ],
+    "section": "Audio",
+    "kind": "r",
+    "names": {},
+    "angle": 0,
+    "id": "cbf0c131-7a49-4c2a-b575-b693d695f8b2",
+    "height": 5.08
+  },
+  {
+    "ref": "C12",
+    "val": "220u / 25V",
+    "fp": "Gramofon:Local_CP_Radial_D8.0mm_P3.50mm",
+    "nets": {
+      "1": "VA",
+      "2": "AGND"
+    },
+    "xy": [
+      99,
+      115
+    ],
+    "section": "Audio",
+    "kind": "cp",
+    "names": {},
+    "angle": 0,
+    "id": "0de3e8d9-abc5-4ce2-ba5c-1f9fc2b163a6",
+    "height": 5.08
+  },
+  {
+    "ref": "R14",
+    "val": "100k",
+    "fp": "Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+    "nets": {
+      "1": "VA",
+      "2": "VBIAS"
+    },
+    "xy": [
+      105,
+      106
+    ],
+    "section": "Audio",
+    "kind": "r",
+    "names": {},
+    "angle": 0,
+    "id": "caed8d7f-a199-4389-964c-d7291cf31ccb",
+    "height": 5.08
+  },
+  {
+    "ref": "R15",
+    "val": "100k",
+    "fp": "Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+    "nets": {
+      "1": "VBIAS",
+      "2": "AGND"
+    },
+    "xy": [
+      110,
+      110
+    ],
+    "section": "Audio",
+    "kind": "r",
+    "names": {},
+    "angle": 0,
+    "id": "bc588924-11d4-42a6-874e-3e30855f9711",
+    "height": 5.08
+  },
+  {
+    "ref": "C13",
+    "val": "100u / 35V",
+    "fp": "Gramofon:Local_CP_Radial_D6.3mm_P2.50mm",
+    "nets": {
+      "1": "VBIAS",
+      "2": "AGND"
+    },
+    "xy": [
+      106,
+      122
+    ],
+    "section": "Audio",
+    "kind": "cp",
+    "names": {},
+    "angle": 0,
+    "id": "4e610189-4561-4d7d-b613-58a7a1ce502c",
+    "height": 5.08
+  },
+  {
+    "ref": "U3",
+    "val": "TL072CP / DIP SOCKET",
+    "fp": "Gramofon:Local_DIP-8_W7.62mm_Socket_LongPads",
+    "nets": {
+      "1": "FOLLOW",
+      "2": "FOLLOW",
+      "3": "AUDIO_IN",
+      "4": "AGND",
+      "5": "VBIAS",
+      "6": "UNUSED_FB",
+      "7": "UNUSED_FB",
+      "8": "VA"
+    },
+    "xy": [
+      119,
+      111
+    ],
+    "section": "Audio",
+    "kind": "box",
+    "names": {
+      "1": "OUT_A",
+      "2": "IN_A-",
+      "3": "IN_A+",
+      "4": "V-",
+      "5": "IN_B+",
+      "6": "IN_B-",
+      "7": "OUT_B",
+      "8": "V+"
+    },
+    "angle": 0,
+    "id": "e9a6b924-d577-4476-815f-955ee53d93c6",
+    "height": 11.43
+  },
+  {
+    "ref": "C14",
+    "val": "100n / 25V",
+    "fp": "Gramofon:Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+    "nets": {
+      "1": "VA",
+      "2": "AGND"
+    },
+    "xy": [
+      123,
+      107
+    ],
+    "section": "Audio",
+    "kind": "c",
+    "names": {},
+    "angle": 0,
+    "id": "b0e7ad3a-4741-4a9b-acf6-f8097fa4befe",
+    "height": 5.08
+  },
+  {
+    "ref": "R16",
+    "val": "4M7",
+    "fp": "Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+    "nets": {
+      "1": "AUDIO_IN",
+      "2": "VBIAS"
+    },
+    "xy": [
+      115,
+      113.5
+    ],
+    "section": "Audio",
+    "kind": "r",
+    "names": {},
+    "angle": 0,
+    "id": "9bd21a3a-4e85-42a2-bd8a-d32918bb7c25",
+    "height": 5.08
+  },
+  {
+    "ref": "C15",
+    "val": "100n FILM",
+    "fp": "Gramofon:Local_C_Rect_L7.2mm_W2.5mm_P5.00mm",
+    "nets": {
+      "1": "MONO",
+      "2": "AUDIO_IN"
+    },
+    "xy": [
+      109,
+      117
+    ],
+    "section": "Audio",
+    "kind": "c",
+    "names": {},
+    "angle": 0,
+    "id": "bd5c0b59-22b9-4b05-becc-70496d2e0e86",
+    "height": 5.08
+  },
+  {
+    "ref": "R17",
+    "val": "0R",
+    "fp": "Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+    "nets": {
+      "1": "L_HOT",
+      "2": "MONO"
+    },
+    "xy": [
+      138,
+      110
+    ],
+    "section": "Audio",
+    "kind": "r",
+    "names": {},
+    "angle": 0,
+    "id": "b7f55583-2b78-4663-801f-a17e32fba64e",
+    "height": 5.08
+  },
+  {
+    "ref": "R18",
+    "val": "0R",
+    "fp": "Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+    "nets": {
+      "1": "R_HOT",
+      "2": "MONO"
+    },
+    "xy": [
+      144,
+      110
+    ],
+    "section": "Audio",
+    "kind": "r",
+    "names": {},
+    "angle": 0,
+    "id": "abfe46f6-019e-4397-be8b-601b68cde43f",
+    "height": 5.08
+  },
+  {
+    "ref": "J6",
+    "val": "CERAMIC CARTRIDGE",
+    "fp": "Gramofon:Local_JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+    "nets": {
+      "1": "L_HOT",
+      "2": "AGND",
+      "3": "R_HOT",
+      "4": "AGND"
+    },
+    "xy": [
+      131.7,
+      123
+    ],
+    "section": "Audio",
+    "kind": "box",
+    "names": {},
+    "angle": 0,
+    "id": "5f1ee155-579e-4cd4-9fd4-e6cab391abc6",
+    "height": 6.35
+  },
+  {
+    "ref": "C16",
+    "val": "10u / 25V",
+    "fp": "Gramofon:Local_CP_Radial_D6.3mm_P2.50mm",
+    "nets": {
+      "1": "FOLLOW",
+      "2": "BUF_OUT"
+    },
+    "xy": [
+      119,
+      104
+    ],
+    "section": "Audio",
+    "kind": "cp",
+    "names": {},
+    "angle": 180,
+    "id": "8b982f55-2551-4a9c-bd51-d8627c045ca5",
+    "height": 5.08
+  },
+  {
+    "ref": "J7",
+    "val": "VOLUME",
+    "fp": "Gramofon:Local_JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
+    "nets": {
+      "1": "BUF_OUT",
+      "2": "WIPER",
+      "3": "AGND"
+    },
+    "xy": [
+      119,
+      125
+    ],
+    "section": "Audio",
+    "kind": "box",
+    "names": {},
+    "angle": 0,
+    "id": "6246dac6-c5a9-4417-b955-ad231fc9011e",
+    "height": 5.08
+  },
+  {
+    "ref": "R19",
+    "val": "100R",
+    "fp": "Gramofon:Local_R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+    "nets": {
+      "1": "WIPER",
+      "2": "AMP_IN"
+    },
+    "xy": [
+      96,
+      123
+    ],
+    "section": "Audio",
+    "kind": "r",
+    "names": {},
+    "angle": 0,
+    "id": "86a1ab75-e95f-4fc7-b0f7-b8ec6f81c80c",
+    "height": 5.08
+  },
+  {
+    "ref": "J8",
+    "val": "AMP SIGNAL",
+    "fp": "Gramofon:Local_JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+    "nets": {
+      "1": "AMP_IN",
+      "2": "AGND"
+    },
+    "xy": [
+      86,
+      123
+    ],
+    "section": "Audio",
+    "kind": "box",
+    "names": {},
+    "angle": 0,
+    "id": "3c2b17eb-540d-45d8-9564-6e5d2e259c07",
+    "height": 5.08
+  },
+  {
+    "ref": "TP1",
+    "val": "12V",
+    "fp": "Gramofon:Local_TestPoint_Pad_D2.0mm",
+    "nets": {
+      "1": "12V"
+    },
+    "xy": [
+      74,
+      104
+    ],
+    "section": "Power",
+    "kind": "box",
+    "names": {},
+    "angle": 0,
+    "id": "d493debb-29cf-442f-a014-03784529c4b5",
+    "height": 5.08
+  },
+  {
+    "ref": "TP2",
+    "val": "5V",
+    "fp": "Gramofon:Local_TestPoint_Pad_D2.0mm",
+    "nets": {
+      "1": "5V"
+    },
+    "xy": [
+      88,
+      82
+    ],
+    "section": "Power",
+    "kind": "box",
+    "names": {},
+    "angle": 0,
+    "id": "dd68887b-9c5a-4d35-a5b6-7d35cc2a13e3",
+    "height": 5.08
+  },
+  {
+    "ref": "TP3",
+    "val": "3V3",
+    "fp": "Gramofon:Local_TestPoint_Pad_D2.0mm",
+    "nets": {
+      "1": "3V3"
+    },
+    "xy": [
+      116,
+      78
+    ],
+    "section": "Power",
+    "kind": "box",
+    "names": {},
+    "angle": 0,
+    "id": "565a7c53-7a44-458a-80ad-5710c97d2886",
+    "height": 5.08
+  },
+  {
+    "ref": "TP4",
+    "val": "PGND",
+    "fp": "Gramofon:Local_TestPoint_Pad_D2.0mm",
+    "nets": {
+      "1": "PGND"
+    },
+    "xy": [
+      79,
+      109
+    ],
+    "section": "Power",
+    "kind": "box",
+    "names": {},
+    "angle": 0,
+    "id": "d00dbca1-1785-4f24-9b81-a12561a6a25d",
+    "height": 5.08
+  },
+  {
+    "ref": "TP5",
+    "val": "VBIAS",
+    "fp": "Gramofon:Local_TestPoint_Pad_D2.0mm",
+    "nets": {
+      "1": "VBIAS"
+    },
+    "xy": [
+      112,
+      125
+    ],
+    "section": "Audio",
+    "kind": "box",
+    "names": {},
+    "angle": 0,
+    "id": "860d3a95-444f-460c-9b34-99bbc809851b",
+    "height": 5.08
+  },
+  {
+    "ref": "TP6",
+    "val": "BUF_OUT",
+    "fp": "Gramofon:Local_TestPoint_Pad_D2.0mm",
+    "nets": {
+      "1": "BUF_OUT"
+    },
+    "xy": [
+      113,
+      108
+    ],
+    "section": "Audio",
+    "kind": "box",
+    "names": {},
+    "angle": 0,
+    "id": "e4203949-757a-4929-b938-2e073dde5555",
+    "height": 5.08
+  },
+  {
+    "ref": "TP7",
+    "val": "AGND",
+    "fp": "Gramofon:Local_TestPoint_Pad_D2.0mm",
+    "nets": [
+      "AGND"
+    ],
+    "xy": [
+      100,
+      126
+    ],
+    "section": "Audio",
+    "kind": "box",
+    "names": {},
+    "angle": 0,
+    "id": "27685f73-1628-4b57-b7c3-ad0e7f7662b8",
+    "height": 5.08
+  }
+]

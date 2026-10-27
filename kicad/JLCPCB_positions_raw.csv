@@ -11,7 +11,7 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "C10","100n / 25V","Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",139.000000,-101.000000,90.000000,top
 "C11","100n / 25V","Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",127.000000,-80.000000,0.000000,top
 "C12","220u / 25V","Local_CP_Radial_D8.0mm_P3.50mm",99.000000,-115.000000,0.000000,top
-"C13","100u / 16V","Local_CP_Radial_D6.3mm_P2.50mm",106.000000,-122.000000,0.000000,top
+"C13","100u / 35V","Local_CP_Radial_D6.3mm_P2.50mm",106.000000,-122.000000,0.000000,top
 "C14","100n / 25V","Local_C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",123.000000,-107.000000,0.000000,top
 "C15","100n FILM","Local_C_Rect_L7.2mm_W2.5mm_P5.00mm",109.000000,-117.000000,0.000000,top
 "C16","10u / 25V","Local_CP_Radial_D6.3mm_P2.50mm",119.000000,-104.000000,180.000000,top

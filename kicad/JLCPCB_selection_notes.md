@@ -17,6 +17,10 @@ Q1–Q3 are rotated 180° relative to the original KiCad export because the supp
 
 **Upload the pair ending in _selected.csv.** The original BOM/CPL files are working inputs from before matching and rotation corrections. Always inspect the supplier's actual preview: catalogue models may change.
 
+## Revision A.1
+
+Use Gramofon_Gerber_revA1.zip for the revised PCB. The recorded cart/quote predates this revision and must be updated before ordering. TP7 is a bare AGND test pad, so the selected BOM and CPL remain at 52 assembled components per board. C13 was already selected as 35 V; schematic and generic BOM labels now agree.
+
 ## Selected substitutions
 
 - C3: Murata 10 µF / 50 V, X5R, 0805; C4: Samsung 10 µF / 25 V, X5R, 0805. X5R was selected for these filtering positions. All 100 nF decoupling capacitors remain X7R / 50 V.
