@@ -2,13 +2,13 @@
 <export version="E">
   <design>
     <source>C:\Users\frbaj\OneDrive - PORG – gymnázium a základní škola, o. p. s\Dokumenty\ChatGPT\Gramofon\kicad\Gramofon.kicad_sch</source>
-    <date>2026-10-26T07:55:44</date>
+    <date>2026-10-27T07:43:47</date>
     <tool>Eeschema 10.0.7</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
         <title>GRAMOFON - Pico 2 / TB6600</title>
         <company/>
-        <rev>A</rev>
+        <rev>A.1</rev>
         <date>2026-10-26</date>
         <source>Gramofon.kicad_sch</source>
         <comment number="1" value="TB6600 external; ceramic cartridge buffer"/>
@@ -26,7 +26,7 @@
       <title_block>
         <title>GRAMOFON / Power</title>
         <company/>
-        <rev>A</rev>
+        <rev>A.1</rev>
         <date>2026-10-26</date>
         <source>Power.kicad_sch</source>
         <comment number="1" value="TB6600 external; ceramic cartridge buffer"/>
@@ -44,7 +44,7 @@
       <title_block>
         <title>GRAMOFON / Controller</title>
         <company/>
-        <rev>A</rev>
+        <rev>A.1</rev>
         <date>2026-10-26</date>
         <source>Controller.kicad_sch</source>
         <comment number="1" value="TB6600 external; ceramic cartridge buffer"/>
@@ -62,7 +62,7 @@
       <title_block>
         <title>GRAMOFON / Driver_UI</title>
         <company/>
-        <rev>A</rev>
+        <rev>A.1</rev>
         <date>2026-10-26</date>
         <source>Driver_UI.kicad_sch</source>
         <comment number="1" value="TB6600 external; ceramic cartridge buffer"/>
@@ -80,7 +80,7 @@
       <title_block>
         <title>GRAMOFON / Audio</title>
         <company/>
-        <rev>A</rev>
+        <rev>A.1</rev>
         <date>2026-10-26</date>
         <source>Audio.kicad_sch</source>
         <comment number="1" value="TB6600 external; ceramic cartridge buffer"/>
@@ -1223,7 +1223,7 @@
       </units>
     </comp>
     <comp ref="C13">
-      <value>100u / 16V</value>
+      <value>100u / 35V</value>
       <footprint>Gramofon:Local_CP_Radial_D6.3mm_P2.50mm</footprint>
       <fields>
         <field name="Footprint">Gramofon:Local_CP_Radial_D6.3mm_P2.50mm</field>
@@ -1597,6 +1597,27 @@
         </unit>
       </units>
     </comp>
+    <comp ref="TP7">
+      <value>AGND</value>
+      <footprint>Gramofon:Local_TestPoint_Pad_D2.0mm</footprint>
+      <fields>
+        <field name="Footprint">Gramofon:Local_TestPoint_Pad_D2.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gramofon" part="TP7" description=""/>
+      <property name="Sheetname" value="Audio"/>
+      <property name="Sheetfile" value="Audio.kicad_sch"/>
+      <sheetpath names="/Audio/" tstamps="/85b806c3-b7d6-4dc4-adcd-d6f1ef7de533/"/>
+      <tstamps>27685f73-1628-4b57-b7c3-ad0e7f7662b8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="U3">
       <value>TL072CP / DIP SOCKET</value>
       <footprint>Gramofon:Local_DIP-8_W7.62mm_Socket_LongPads</footprint>
@@ -1702,7 +1723,7 @@
       </footprints>
       <fields>
         <field name="Reference">C13</field>
-        <field name="Value">100u / 16V</field>
+        <field name="Value">100u / 35V</field>
         <field name="Footprint"/>
         <field name="Datasheet"/>
         <field name="Description">Polarized capacitor</field>
@@ -2592,6 +2613,18 @@
         <pin num="1" name="1" type="passive"/>
       </pins>
     </libpart>
+    <libpart lib="Gramofon" part="TP7">
+      <fields>
+        <field name="Reference">TP7</field>
+        <field name="Value">AGND</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+      </pins>
+    </libpart>
     <libpart lib="Gramofon" part="U1">
       <fields>
         <field name="Reference">U1</field>
@@ -2727,6 +2760,7 @@
       <node ref="J8" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="NT1" pin="3" pinfunction="3_3" pintype="passive"/>
       <node ref="R15" pin="2" pintype="passive"/>
+      <node ref="TP7" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U3" pin="4" pinfunction="V-_4" pintype="passive"/>
     </net>
     <net code="5" name="AMP_IN" class="Default">

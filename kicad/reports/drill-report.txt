@@ -1,5 +1,5 @@
 Drill report for Gramofon.kicad_pcb
-Created on 2026-10-26T07:58:45
+Created on 2026-10-27T07:43:54
 
 Copper Layer Stackup:
     =============================================================

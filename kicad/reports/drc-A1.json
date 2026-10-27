@@ -1,0 +1,52 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-27T07:43:14",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.7",
+    "schematic_parity": [],
+    "source": "Gramofon.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Pouzdro 'Local_RaspberryPi_Pico_Common_THT' neodpovídá kopii v knihovně 'Gramofon'",
+            "items": [
+                {
+                    "description": "Pouzdro U1",
+                    "pos": {
+                        "x": 94.0,
+                        "y": 52.0
+                    },
+                    "uuid": "b52e8276-dff2-4472-89c3-3626fc0690ab"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        }
+    ]
+}

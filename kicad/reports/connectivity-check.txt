@@ -1,2 +1,4 @@
-All 191 schematic pins agree with PCB net names, including explicit no-connects.
+All 192 schematic pins agree with PCB net names, including explicit no-connects.
+No extra numbered PCB pads.
+TP7 is connected to AGND at (100,126) mm.
 100 x 80 mm outline; mounting centers 4 mm from each corner.
