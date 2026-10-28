@@ -1,7 +1,7 @@
 from pathlib import Path
 from zipfile import ZipFile,ZIP_DEFLATED
 root=Path(__file__).resolve().parents[1]; out=root/'kicad'
-reports=['DRC.txt','drc-A1.json','ERC.txt','Schematic.pdf','PCB-top.png','connectivity-check.txt','drill-report.txt','netlist.xml','JLCPCB-quote.jpg']
+reports=['DRC.txt','drc-A1.json','ERC.txt','Schematic.pdf','PCB-top.png','connectivity-check.txt','drill-report.txt','netlist.xml','JLCPCB-quote.jpg','JLCPCB-A1-quote.png','JLCPCB-A1-cart.png']
 files=[p for p in out.iterdir() if p.suffix in ['.kicad_pro','.kicad_pcb','.kicad_sch','.kicad_sym','.csv','.md'] or p.name in ['fp-lib-table','sym-lib-table']]
 files+=list((out/'Gramofon.pretty').glob('*.kicad_mod'))
 files.append(out/'connections.json')
