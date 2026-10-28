@@ -1,17 +1,29 @@
-# JLCPCB selected parts — 26 October 2026
+# JLCPCB selected parts — 28 October 2026
 
-[Saved design](https://cart.jlcpcb.com/smt-order/?pcbFileNo=e50290e6051b41c7871e1c4ce3379ea6) — access may require the original account.
+[Saved A.1 design](https://cart.jlcpcb.com/smt-order/?pcbFileNo=7665a0c785504cb689df504bb26b9110) — access requires the original account.
 
-All 32 uploaded BOM rows were matched: **52 components per board**, grouped into 28 unique catalogue codes. The recorded configuration was five boards, top-side Standard PCBA. At the last verification on 26 October 2026, the order was in the cart and unpaid.
+All **31 uploaded BOM rows** were matched and selected: **52 components per board**, grouped into **28 unique catalogue codes**. C6 and C13 share one BOM row because they use the same C371254 capacitor. The Google Sheet parts tab may list those references separately. Five boards are configured for top-side Standard PCBA.
 
-The original quote showed PCB €22.26, assembly/components €93.95, and displayed merchandise total **€116.22**. Later, the cart showed estimated shipping €1.78 and coupon −€8.90, giving **€109.10**. Individual displayed values are rounded. Final taxes and charges require checkout confirmation. These are historical figures; stock and prices can change.
+Revision A.1 was saved to the cart, unpaid, on 28 October 2026 as **Gramofon_Gerber_revA1_Y3** (PCB Y3-13915445A; PCBA SMT026102863925-13915445A). The old revision A cart item was removed.
+
+| Cart item | EUR |
+| --- | ---: |
+| PCB fabrication | 19.39 |
+| Assembly and components | 94.81 |
+| Merchandise total | 114.20 |
+| Estimated shipping | 27.40 |
+| Displayed coupon | -8.98 |
+| Cart subtotal | **132.62** |
+
+These are cart estimates recorded on 28 October 2026, not a paid invoice. Confirm final taxes and charges at checkout. Quoted production: PCB 24 hours, assembly 4–5 days; estimated dispatch 2 November 2026, subject to payment and production review. The board is 100 × 80 mm; assembly rails increase the quoted outline to 100 × 90 mm. Stock and prices can change.
 
 ## Files for repeat orders
 
 - **JLCPCB_BOM_selected.csv:** selected catalogue codes and actual replacement specifications.
 - **JLCPCB_CPL_selected.csv:** placements with rotations verified in the supplier preview.
 - **JLCPCB_hand_solder.csv:** remaining home-assembly items.
-- **reports/JLCPCB-quote.jpg:** original quotation screenshot.
+- **reports/JLCPCB-A1-quote.png** and **reports/JLCPCB-A1-cart.png:** current quotation and unpaid cart screenshots.
+- **reports/JLCPCB-quote.jpg:** historical revision A quotation.
 
 Q1–Q3 are rotated 180° relative to the original KiCad export because the supplier model uses a different default orientation. D2 has the same correction so its cathode stripe faces VSYS (the upper pad). In the original top-view orientation, D1's cathode is on the right and D3's at the bottom. These corrections are also stored in the saved supplier design. The PCB itself is unchanged.
 
@@ -19,7 +31,7 @@ Q1–Q3 are rotated 180° relative to the original KiCad export because the supp
 
 ## Revision A.1
 
-Use Gramofon_Gerber_revA1.zip for the revised PCB. The recorded cart/quote predates this revision and must be updated before ordering. TP7 is a bare AGND test pad, so the selected BOM and CPL remain at 52 assembled components per board. C13 was already selected as 35 V; schematic and generic BOM labels now agree.
+Use Gramofon_Gerber_revA1.zip for the revised PCB. The cart now contains this revision, and the assembly preview has been checked. TP7 is a bare AGND test pad, so the selected BOM and CPL remain at 52 assembled components per board. C13 was already selected as 35 V; schematic and generic BOM labels now agree.
 
 ## Selected substitutions
 

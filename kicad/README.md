@@ -85,7 +85,7 @@ If the amplifier internally connects input ground and supply ground, joining bot
 ## Recorded verification
 
 - KiCad 10.0.7: ERC 0 messages; DRC 0 errors and 0 unconnected items.
-- One **lib_footprint_mismatch** warning remains for the local Pico footprint, recorded in **reports/DRC.txt**. It is not suppressed. Pitch and pin assignment were compared; all **192 schematic pins** match the PCB, including unused pins.
+- DRC reports **0 errors, 0 warnings, and 0 unconnected items**. The Pico library rule areas now use footprint-local coordinates; the PCB geometry is unchanged. All **192 schematic pins** match the PCB, including unused pins.
 - Module symbols use passive pin types; ERC cannot verify external module voltages, currents, and behaviour.
 - Placement, preview, and schematic were visually reviewed. There has been no physical prototype, audio-noise measurement, or EMC validation.
 
