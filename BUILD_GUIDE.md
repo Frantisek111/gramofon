@@ -21,7 +21,7 @@ Prepare a soldering iron, solder, flux, suitable cleaning materials, cutters, mu
 2. Verify the outline is **100 × 80 mm**. Select **two layers, FR-4, 1.6 mm, 1 oz copper**. The original finish is **black mask, white silkscreen, ENIG**, with tented vias.
 3. Choose your quantity. The recorded quotation uses **five boards**, with **top-side Standard PCBA** on all five.
 4. Upload **JLCPCB_BOM_selected.csv** and **JLCPCB_CPL_selected.csv** from the KiCad folder. Use the files ending in **_selected**.
-5. Verify the supplier matches each LCSC code. There are **32 BOM rows, 28 unique catalogue codes, and 52 placements per board**.
+5. Verify the supplier matches each LCSC code. There are **31 BOM rows (C6 and C13 share one row), 28 unique catalogue codes, and 52 placements per board**.
 6. Review the [selection notes](kicad/JLCPCB_selection_notes.md) and placement preview. Q1–Q3 and D2 already have catalogue-specific rotation corrections; do not automatically rotate them again.
 7. Confirm Pico 2, its sockets, TL072, and its socket are excluded from factory assembly. J2/J11 are solder holes; test pads and NT1 are copper features, not missing parts.
 8. Check the final price, quantity, shipping, taxes, substitutions, and placement preview before ordering. Recorded prices are historical, not a current quotation.

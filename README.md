@@ -32,11 +32,11 @@ JLCPCB assembles 52 components per board. Home assembly adds two 1×20 female he
 
 The board is 100 × 80 mm, two-layer FR-4, 1.6 mm thick, with 1 oz copper and four M3 mounting holes. The external TB6600 connects through solder holes. A RECOM R-78E5.0-1.0 converts the 12 V input to 5 V.
 
-Revision A.1 adds TP7 (AGND), aligns C13 with the selected 35 V part, and documents encoder DIR strapping and amplifier power sequencing. See the [change log](CHANGELOG.md). The recorded JLCPCB cart predates A.1; upload the new manufacturing ZIP before ordering.
+Revision A.1 adds TP7 (AGND), aligns C13 with the selected 35 V part, and documents encoder DIR strapping and amplifier power sequencing. See the [change log](CHANGELOG.md). The JLCPCB cart was updated to A.1 on 28 October 2026: five assembled boards, unpaid. The old revision A cart item was removed. See [assembly selection and prices](kicad/JLCPCB_selection_notes.md).
 
 ## Verification and tools
 
-The recorded KiCad checks found no ERC errors, no DRC errors, and no unrouted connections. One local Pico footprint mismatch warning remains; see [reports](kicad/reports/). These checks do not replace prototype testing.
+The recorded KiCad checks found no ERC errors, no DRC errors, and no unrouted connections. No DRC warnings remain; see [reports](kicad/reports/). These checks do not replace prototype testing.
 
 The scripts directory contains design and export utilities. **Running build_board.py overwrites the finished PCB with the initial unrouted layout.** These scripts are not required to open or edit the finished KiCad project.
 
