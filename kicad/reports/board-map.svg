@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1040" viewBox="0 0 1240 1040" role="img"><title>Gramofon / annotated board map</title><rect width="100%" height="100%" fill="#f6f8fa"/>
+<style>text{font-family:Arial,sans-serif;fill:#182d3e}.title{font-size:30px;font-weight:700}.sub{font-size:15px;fill:#536576}.head{font-size:18px;font-weight:700}.body{font-size:15px}.small{font-size:13px}</style>
+<text x="36" y="48" class="title">Gramofon / annotated board map</text><text x="36" y="78" class="sub">Revision A.1 · Top view · Pad locations from the KiCad PCB · Simplified component outlines; no copper shown</text>
+<rect x="55" y="155" width="700" height="560" rx="10" fill="#e5efeb" stroke="#23644e" stroke-width="3"/>
+<circle cx="83" cy="183" r="11" fill="#f6f8fa" stroke="#759c8b"/>
+<circle cx="727" cy="183" r="11" fill="#f6f8fa" stroke="#759c8b"/>
+<circle cx="83" cy="687" r="11" fill="#f6f8fa" stroke="#759c8b"/>
+<circle cx="727" cy="687" r="11" fill="#f6f8fa" stroke="#759c8b"/>
+<rect x="352.5" y="158.5" width="145" height="356" rx="7" fill="#b7d8c4" stroke="#23644e"/>
+<text x="380.5" y="348.5" class="head">U1 / PICO 2</text>
+<text x="387.5" y="372.5" class="small">USB AT TOP</text>
+<rect x="400.5" y="149.5" width="50" height="24" fill="#f6f8fa" stroke="#23644e"/>
+<rect x="531" y="568" width="68" height="85" rx="5" fill="#fff" stroke="#536576"/>
+<text x="548" y="611" class="head">U3</text>
+<text x="541" y="631" class="small">TL072</text>
+<text x="535" y="558" class="small">notch ↑</text>
+<rect x="533.0" y="374.0" width="10" height="10" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="538.0" cy="396.78000000000003" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="538.0" cy="414.56" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="538.0" cy="432.34000000000003" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="538.0" cy="450.12" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="538.0" cy="467.90000000000003" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<text x="533.0" y="366.0" class="small">J10</text>
+<rect x="561.0" y="206.0" width="10" height="10" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="583.5" cy="211.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="601.0" cy="211.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="618.5" cy="211.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<text x="561.0" y="198.0" class="small">J3</text>
+<rect x="533.0" y="675.0" width="10" height="10" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="555.5" cy="680.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="573.0" cy="680.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<text x="533.0" y="667.0" class="small">J7</text>
+<circle cx="489.0" cy="680.0" r="5" fill="#e4ad36" stroke="#23644e" stroke-width="2"/>
+<text x="484.0" y="667.0" class="small">TP5</text>
+<circle cx="258.0" cy="568.0" r="5" fill="#e4ad36" stroke="#23644e" stroke-width="2"/>
+<text x="253.0" y="555.0" class="small">TP4</text>
+<circle cx="517.0" cy="351.0" r="5" fill="#e4ad36" stroke="#23644e" stroke-width="2"/>
+<text x="512.0" y="338.0" class="small">TP3</text>
+<rect x="617.0" y="416.0" width="10" height="10" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="639.5" cy="421.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="657.0" cy="421.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="674.5" cy="421.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<text x="617.0" y="408.0" class="small">J5</text>
+<circle cx="321.0" cy="379.0" r="5" fill="#e4ad36" stroke="#23644e" stroke-width="2"/>
+<text x="316.0" y="366.0" class="small">TP2</text>
+<circle cx="405.0" cy="687.0" r="5" fill="#e4ad36" stroke="#23644e" stroke-width="2"/>
+<text x="400.0" y="674.0" class="small">TP7</text>
+<rect x="92.0" y="458.0" width="10" height="10" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="132.56" cy="463.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<text x="92.0" y="450.0" class="small">J1</text>
+<rect x="533.0" y="577.0" width="10" height="10" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="538.0" cy="599.78" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="538.0" cy="617.56" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="538.0" cy="635.34" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="591.34" cy="635.34" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="591.34" cy="617.56" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="591.34" cy="599.78" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="591.34" cy="582.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="496.0" cy="561.0" r="5" fill="#e4ad36" stroke="#23644e" stroke-width="2"/>
+<text x="491.0" y="548.0" class="small">TP6</text>
+<circle cx="223.0" cy="533.0" r="5" fill="#e4ad36" stroke="#23644e" stroke-width="2"/>
+<text x="218.0" y="520.0" class="small">TP1</text>
+<rect x="358.0" y="164.0" width="10" height="10" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="363.0" cy="186.78" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="363.0" cy="204.56" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="363.0" cy="222.33999999999997" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="363.0" cy="240.11999999999998" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="363.0" cy="257.90000000000003" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="363.0" cy="275.67999999999995" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="363.0" cy="293.46000000000004" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="363.0" cy="311.23999999999995" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="363.0" cy="329.02" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="363.0" cy="346.80000000000007" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="363.0" cy="364.58" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="363.0" cy="382.36" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="363.0" cy="400.14" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="363.0" cy="417.92" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="363.0" cy="435.69999999999993" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="363.0" cy="453.48" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="363.0" cy="471.26000000000005" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="363.0" cy="489.03999999999996" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="363.0" cy="506.82000000000005" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="487.46000000000004" cy="506.82000000000005" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="487.46000000000004" cy="489.03999999999996" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="487.46000000000004" cy="471.26000000000005" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="487.46000000000004" cy="453.48" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="487.46000000000004" cy="435.69999999999993" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="487.46000000000004" cy="417.92" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="487.46000000000004" cy="400.14" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="487.46000000000004" cy="382.36" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="487.46000000000004" cy="364.58" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="487.46000000000004" cy="346.80000000000007" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="487.46000000000004" cy="329.02" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="487.46000000000004" cy="311.23999999999995" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="487.46000000000004" cy="293.46000000000004" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="487.46000000000004" cy="275.67999999999995" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="487.46000000000004" cy="257.90000000000003" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="487.46000000000004" cy="240.11999999999998" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="487.46000000000004" cy="222.33999999999997" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="487.46000000000004" cy="204.56" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="487.46000000000004" cy="186.78" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="487.46000000000004" cy="169.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<rect x="113.0" y="213.0" width="10" height="10" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="153.56" cy="218.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="189.11999999999998" cy="218.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="224.67999999999995" cy="218.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="260.23999999999995" cy="218.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="295.80000000000007" cy="218.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<text x="113.0" y="205.0" class="small">J2</text>
+<rect x="302.0" y="661.0" width="10" height="10" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="324.5" cy="666.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<text x="302.0" y="653.0" class="small">J8</text>
+<rect x="561.0" y="290.0" width="10" height="10" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="583.5" cy="295.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="601.0" cy="295.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="618.5" cy="295.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="636.0" cy="295.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="653.5" cy="295.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="671.0" cy="295.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="688.5" cy="295.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<text x="561.0" y="282.0" class="small">J4</text>
+<rect x="99.0" y="339.0" width="10" height="10" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="139.56" cy="344.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<text x="99.0" y="331.0" class="small">J11</text>
+<rect x="106.0" y="605.0" width="10" height="10" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="146.56" cy="610.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<text x="106.0" y="597.0" class="small">J9</text>
+<rect x="621.8999999999999" y="661.0" width="10" height="10" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="644.3999999999999" cy="666.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="661.8999999999999" cy="666.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<circle cx="679.3999999999999" cy="666.0" r="5" fill="#fff" stroke="#23644e" stroke-width="2"/>
+<text x="621.8999999999999" y="653.0" class="small">J6</text>
+<text x="55" y="755" class="body">Square pad = pin 1. Connector order follows PCB pin numbers, not cable colours.</text>
+<rect x="805" y="130" width="390" height="230" rx="12" fill="white" stroke="#ced8df"/><rect x="805" y="130" width="5" height="230" rx="2" fill="#167c80"/>
+<text x="823" y="159" class="head">CONNECTORS</text>
+<text x="823" y="186" class="body">J1   12 V input (+, GND)</text>
+<text x="823" y="209" class="body">J2   TB6600 control, pins 1–6</text>
+<text x="823" y="232" class="body">J11  TB6600 power (+, MGND)</text>
+<text x="823" y="255" class="body">J3   AS5600 encoder</text>
+<text x="823" y="278" class="body">J4   GC9A01 display</text>
+<text x="823" y="301" class="body">J5   Buttons   ·   J10   Expansion</text>
+<text x="823" y="324" class="body">J6 / J7 / J8 / J9   Audio connections</text>
+<rect x="805" y="385" width="390" height="225" rx="12" fill="white" stroke="#ced8df"/><rect x="805" y="385" width="5" height="225" rx="2" fill="#167c80"/>
+<text x="823" y="414" class="head">TEST POINTS</text>
+<text x="823" y="441" class="body">TP1  Protected input rail</text>
+<text x="823" y="464" class="body">TP2  5 V   ·   TP3  3.3 V</text>
+<text x="823" y="487" class="body">TP4  PGND / power return</text>
+<text x="823" y="510" class="body">TP5  VBIAS — not ground</text>
+<text x="823" y="533" class="body">TP6  BUF OUT / AC-coupled audio</text>
+<text x="823" y="556" class="body">TP7  AGND / audio scope ground</text>
+<text x="823" y="579" class="body">Use the return for the measured branch.</text>
+<rect x="805" y="635" width="390" height="155" rx="12" fill="white" stroke="#ced8df"/><rect x="805" y="635" width="5" height="155" rx="2" fill="#167c80"/>
+<text x="823" y="664" class="head">ORIENTATION</text>
+<text x="823" y="691" class="body">Pico USB connector faces the top edge.</text>
+<text x="823" y="714" class="body">U3 pin 1 is the upper-left socket pad.</text>
+<text x="823" y="737" class="body">TL072 notch faces the top edge.</text>
+<text x="823" y="760" class="body">Install modules only with power off.</text>
+<rect x="55" y="825" width="1140" height="170" rx="12" fill="white" stroke="#ced8df"/><rect x="55" y="825" width="5" height="170" rx="2" fill="#b56730"/>
+<text x="73" y="854" class="head">POLARITY CHECKS — SAME TOP-VIEW ORIENTATION</text>
+<text x="73" y="881" class="body">J1/1 = +12 V; J9/1 and J11/1 = protected positive supply. The next pad is the corresponding ground.</text>
+<text x="73" y="904" class="body">D1 cathode faces right; D2 cathode faces up toward VSYS; D3 cathode faces down.</text>
+<text x="73" y="927" class="body">Electrolytic pad 1 is positive: verify every capacitor against the schematic and PCB markings.</text>
+<text x="73" y="950" class="body">C13 positive = VBIAS. C16 positive faces TL072 output (FOLLOW). TP7 is the analog ground test pad.</text>
+<text x="73" y="973" class="body">This map is a location aid. Use the schematic and hardware reference for assembly and grounding.</text>
+</svg>

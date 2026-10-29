@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1060" viewBox="0 0 1240 1060" role="img"><title>Gramofon / system wiring</title><rect width="100%" height="100%" fill="#f6f8fa"/>
+<style>text{font-family:Arial,sans-serif;fill:#182d3e}.title{font-size:30px;font-weight:700}.sub{font-size:15px;fill:#536576}.head{font-size:18px;font-weight:700}.body{font-size:15px}.small{font-size:13px}</style>
+<text x="36" y="48" class="title">Gramofon / system wiring</text><text x="36" y="78" class="sub">Revision A.1 · Functional cable map, not a substitute for module pinouts · Wire with power disconnected</text>
+<rect x="445" y="125" width="350" height="780" rx="12" fill="white" stroke="#ced8df"/><rect x="445" y="125" width="5" height="780" rx="2" fill="#167c80"/>
+<text x="463" y="154" class="head">GRAMOFON CONTROLLER</text>
+<text x="463" y="181" class="body">J1   12 V input</text>
+<text x="463" y="204" class="body"></text>
+<text x="463" y="227" class="body">J2   Driver control</text>
+<text x="463" y="250" class="body">J11  Driver power</text>
+<text x="463" y="273" class="body"></text>
+<text x="463" y="296" class="body">J3   Encoder / I2C</text>
+<text x="463" y="319" class="body"></text>
+<text x="463" y="342" class="body">J4   Display / SPI</text>
+<text x="463" y="365" class="body"></text>
+<text x="463" y="388" class="body">J5   Three buttons</text>
+<text x="463" y="411" class="body"></text>
+<text x="463" y="434" class="body">J6   Cartridge input</text>
+<text x="463" y="457" class="body"></text>
+<text x="463" y="480" class="body">J7   Volume potentiometer</text>
+<text x="463" y="503" class="body"></text>
+<text x="463" y="526" class="body">J8   Amplifier signal</text>
+<text x="463" y="549" class="body">J9   Amplifier power</text>
+<text x="463" y="572" class="body"></text>
+<text x="463" y="595" class="body">J10  Optional expansion</text>
+<rect x="36" y="125" width="350" height="95" rx="12" fill="white" stroke="#ced8df"/><rect x="36" y="125" width="5" height="95" rx="2" fill="#b56730"/>
+<text x="54" y="154" class="head">12 V DC supply</text>
+<text x="54" y="181" class="body">J1/1 → +12 V; J1/2 → supply GND</text>
+<text x="54" y="204" class="body">Current limit for first power-up</text>
+<polyline points="386,170 445,170" fill="none" stroke="#b56730" stroke-width="3"/>
+<rect x="36" y="260" width="350" height="170" rx="12" fill="white" stroke="#ced8df"/><rect x="36" y="260" width="5" height="170" rx="2" fill="#167c80"/>
+<text x="54" y="289" class="head">External TB6600 module</text>
+<text x="54" y="316" class="body">J2/1…6 → PUL+, PUL−, DIR+,</text>
+<text x="54" y="339" class="body">DIR−, ENA+, ENA− respectively</text>
+<text x="54" y="362" class="body">J11/1 → V+; J11/2 → power GND</text>
+<text x="54" y="385" class="body">5 V common-anode inputs required</text>
+<text x="54" y="408" class="body">Internal input resistors required</text>
+<polyline points="386,282 415,282 415,226 445,226" fill="none" stroke="#167c80" stroke-width="3"/>
+<polyline points="386,310 425,310 425,249 445,249" fill="none" stroke="#b56730" stroke-width="3"/>
+<rect x="36" y="465" width="350" height="95" rx="12" fill="white" stroke="#ced8df"/><rect x="36" y="465" width="5" height="95" rx="2" fill="#167c80"/>
+<text x="54" y="494" class="head">Stepper motor</text>
+<text x="54" y="521" class="body">Connect winding pairs to TB6600</text>
+<text x="54" y="544" class="body">A+/A− and B+/B−; never to the PCB</text>
+<polyline points="205,430 205,465" fill="none" stroke="#167c80" stroke-width="3"/>
+<rect x="854" y="125" width="350" height="140" rx="12" fill="white" stroke="#ced8df"/><rect x="854" y="125" width="5" height="140" rx="2" fill="#167c80"/>
+<text x="872" y="154" class="head">AS5600 breakout</text>
+<text x="872" y="181" class="body">J3/1…4 → 3V3, GND, SDA, SCL</text>
+<text x="872" y="204" class="body">Strap chip DIR to GND or VDD</text>
+<text x="872" y="227" class="body">on the breakout; never floating.</text>
+<text x="872" y="250" class="body">J3 does not carry DIR.</text>
+<polyline points="795,295 825,295 825,195 854,195" fill="none" stroke="#167c80" stroke-width="3"/>
+<rect x="854" y="300" width="350" height="140" rx="12" fill="white" stroke="#ced8df"/><rect x="854" y="300" width="5" height="140" rx="2" fill="#167c80"/>
+<text x="872" y="329" class="head">GC9A01 display</text>
+<text x="872" y="356" class="body">J4/1…8 → GND, 3V3, SCK, MOSI,</text>
+<text x="872" y="379" class="body">CS, DC, RST, BL respectively</text>
+<text x="872" y="402" class="body">BL must be a 3.3 V logic input.</text>
+<text x="872" y="425" class="body">Check the actual module pin order.</text>
+<polyline points="795,341 825,341 825,370 854,370" fill="none" stroke="#167c80" stroke-width="3"/>
+<rect x="854" y="475" width="350" height="115" rx="12" fill="white" stroke="#ced8df"/><rect x="854" y="475" width="5" height="115" rx="2" fill="#167c80"/>
+<text x="872" y="504" class="head">Three normally-open buttons</text>
+<text x="872" y="531" class="body">J5/1 → common GND</text>
+<text x="872" y="554" class="body">J5/2, /3, /4 → B1, B2, B3</text>
+<text x="872" y="577" class="body">Each button closes its input to GND.</text>
+<polyline points="795,387 815,387 815,500 854,500" fill="none" stroke="#167c80" stroke-width="3"/>
+<rect x="36" y="605" width="350" height="115" rx="12" fill="white" stroke="#ced8df"/><rect x="36" y="605" width="5" height="115" rx="2" fill="#167c80"/>
+<text x="54" y="634" class="head">Ceramic / crystal cartridge</text>
+<text x="54" y="661" class="body">J6/1…4 → L HOT, L GND,</text>
+<text x="54" y="684" class="body">R HOT, R GND respectively</text>
+<text x="54" y="707" class="body">This board is not an MM/MC preamp.</text>
+<polyline points="386,655 405,655 405,433 445,433" fill="none" stroke="#167c80" stroke-width="3"/>
+<rect x="36" y="760" width="350" height="130" rx="12" fill="white" stroke="#ced8df"/><rect x="36" y="760" width="5" height="130" rx="2" fill="#167c80"/>
+<text x="54" y="789" class="head">10–50 kΩ logarithmic pot</text>
+<text x="54" y="816" class="body">J7/1 → high / BUF OUT</text>
+<text x="54" y="839" class="body">J7/2 → wiper</text>
+<text x="54" y="862" class="body">J7/3 → low / AGND</text>
+<text x="54" y="885" class="body">Check rotation before final mounting.</text>
+<polyline points="386,810 425,810 425,479 445,479" fill="none" stroke="#167c80" stroke-width="3"/>
+<rect x="854" y="635" width="350" height="175" rx="12" fill="white" stroke="#ced8df"/><rect x="854" y="635" width="5" height="175" rx="2" fill="#b56730"/>
+<text x="872" y="664" class="head">External amplifier + speaker</text>
+<text x="872" y="691" class="body">J8/1 → audio input</text>
+<text x="872" y="714" class="body">J8/2 → shield / analog return*</text>
+<text x="872" y="737" class="body">J9/1 → power +; J9/2 → power GND</text>
+<text x="872" y="760" class="body">J9 is unswitched: use external</text>
+<text x="872" y="783" class="body">power sequencing or amplifier mute.</text>
+<polyline points="795,525 835,525 835,680 854,680" fill="none" stroke="#167c80" stroke-width="3"/>
+<polyline points="795,548 825,548 825,726 854,726" fill="none" stroke="#b56730" stroke-width="3"/>
+<rect x="36" y="940" width="1168" height="90" rx="12" fill="white" stroke="#ced8df"/><rect x="36" y="940" width="5" height="90" rx="2" fill="#b56730"/>
+<text x="54" y="969" class="head">Grounding and startup</text>
+<text x="54" y="996" class="body">* If the amplifier joins signal and power grounds internally, follow the hardware-reference shield-only arrangement at J8.</text>
+<text x="54" y="1019" class="body">Keep the amplifier off/muted for about 20–25 seconds and verify VBIAS settles. Connect the speaker to the amplifier.</text>
+</svg>
