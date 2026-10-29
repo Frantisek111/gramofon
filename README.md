@@ -15,7 +15,12 @@ Revision **A.1** · KiCad **10** · External **TB6600** driver · **TL072** audi
 
 - [Hardware overview](#hardware-overview)
 - [Parts and downloads](#parts-and-downloads)
+- [Wiring diagram](#wiring-diagram)
+- [Annotated board map](#annotated-board-map)
 - [Step-by-step build guide](#step-by-step-build-guide)
+- [First-power checklist](#first-power-checklist)
+- [Roadmap](#roadmap)
+- [Prototype demo](#prototype-demo)
 - [Troubleshooting](#troubleshooting)
 - [Verification and revision history](#verification-and-revision-history)
 
@@ -57,6 +62,18 @@ JLCPCB assembles **52 components per board**. The selected upload contains **31 
 | [Selection notes](kicad/JLCPCB_selection_notes.md) | Check substitutions, orientations, and dated order estimates |
 
 Use **revA1** packages for new manufacture. Earlier revA packages are retained as historical files.
+
+## Wiring diagram
+
+![System wiring with exact PCB pin order](kicad/reports/wiring.svg)
+
+[Open full-size wiring diagram](kicad/reports/wiring.svg). Lines show cable groups; crossings do not indicate electrical junctions. Follow the printed pin numbers and the [connector table](kicad/README.md#connectors), not cable colours or the drawing's physical arrangement. The motor and speaker connect to their external driver and amplifier respectively.
+
+## Annotated board map
+
+![Top-view PCB pad map with connector labels, test points, polarity, and module orientation](kicad/reports/board-map.svg)
+
+[Open full-size board map](kicad/reports/board-map.svg). This is a location diagram generated from the finished KiCad PCB's pad coordinates, with simplified component outlines. It is not a photograph or a copper-layout drawing. The PCB render at the top of this README shows the component appearance; some custom 3D models may be absent.
 
 ## Step-by-step build guide
 
@@ -188,6 +205,64 @@ Once firmware is available:
 2. Ensure the enclosure cannot short conductors or bridge the separate ground regions.
 3. Secure cables, maintain connector/USB access, and follow the external driver's and amplifier's cooling requirements.
 4. Record rail voltages, current, motor settings, firmware version, platter speed, and audio results before treating the assembly as validated.
+
+## First-power checklist
+
+Use the [printable measurement worksheet](FIRST_POWER_CHECKLIST.md) to record each build. The checks below are **not yet performed on physical hardware**. Leave a stage unchecked until its measurements pass.
+
+- [ ] **Unpowered inspection:** polarity, sockets, solder joints, insulation, and supply-to-ground checks completed; Pico, TL072, driver, amplifier, and peripherals disconnected.
+- [ ] **Unloaded supply:** current-limited 12 V applied at J1; TP1, TP2, and Pico VSYS measured; no sustained current limiting or unexpected heating.
+- [ ] **Pico supply:** power removed before inserting Pico; USB faces the top edge; TP3 measures approximately 3.3 V.
+- [ ] **Analog stage:** power removed before fitting TL072 and potentiometer; amplifier remains off/muted; VBIAS and TL072 output settle near VA/2 after about 20–25 seconds.
+- [ ] **External modules:** actual pinouts verified, AS5600 DIR strapped, pull-ups checked, display BL confirmed as a logic input, TB6600 input requirements verified.
+- [ ] **Functional checks:** with suitable firmware, verify STEP/ENA, low-speed motor operation, controls, display, measured platter speed, and audio.
+
+| Probe point | Reference | Expected result | Your measurement |
+| --- | --- | --- | --- |
+| J1/1 — input | J1/2, PGND | Applied 12 V supply | _____ V |
+| TP1 — protected rail | TP4, PGND | Input minus protection-path drop | _____ V |
+| TP2 — regulated rail | U2/2, DGND | Approximately 5 V | _____ V |
+| U1/39 — VSYS | U1/38, DGND | Slightly below 5 V after D2 | _____ V |
+| TP3 — Pico rail | U1/38, DGND | Approximately 3.3 V | _____ V |
+| U3/8 — VA | TP7, AGND | Filtered protected supply; record actual value | _____ V |
+| TP5 — VBIAS | TP7, AGND | Approximately VA/2 after settling | _____ V |
+| U3/1 — TL072 output | TP7, AGND | Approximately VA/2 | _____ V |
+| TP6 — coupled output | TP7, AGND | Approximately 0 V DC with pot connected | _____ V |
+
+TP5 is **not ground**. Use TP7 for analog scope measurements. Probe IC/socket pins carefully, and do not bridge separate ground branches with grounded scope clips. Switch power off before changing wiring or installing modules. Investigate any unexplained failure before proceeding.
+
+## Roadmap
+
+| Area | Status | Completion evidence |
+| --- | --- | --- |
+| A.1 schematic and PCB | Design checks complete | ERC/DRC reports and 192-pin net comparison |
+| Manufacturing package | Prepared | Gerbers, drill files, selected BOM and CPL |
+| Factory assembly order | Prepared, unpaid at last check | Dated cart evidence; production not confirmed |
+| Build documentation | Available | Wiring diagram, board map, build stages, measurement worksheet |
+| Application firmware | **Not implemented** | Driver timing, encoder/display/buttons, speed control, and tested release still needed |
+| Mechanical assembly | **Not included** | Platter, bearing, drive ratio, enclosure, and cartridge geometry still needed |
+| Prototype bring-up | **Not tested** | Completed first-power worksheet and fault record |
+| Performance validation | **Not measured** | Platter speed, stability, loaded current/temperature, and audio results |
+| Real build demo | **Pending physical prototype** | Build photographs and a recorded operating demonstration |
+
+Firmware work must establish the actual motor step count, transmission ratio, driver pulse timing and ENA polarity before defining operating limits. Start with a disabled motor, verify pulses without mechanical load, then add encoder feedback and controls. No ready-to-flash image is currently supplied.
+
+## Prototype demo
+
+**No physical build photos or operating video are available yet.** The image above is a KiCad render. Documentation diagrams and passing design checks do not demonstrate a working turntable.
+
+When a real prototype is available, capture this evidence:
+
+| Capture | What it should show |
+| --- | --- |
+| PCB photographs | Top and bottom, revision marking, sockets, polarity, and solder quality |
+| Wiring photograph | External driver, labelled cables, amplifier wiring, strain relief, and power setup |
+| First-power record | Measured rails and bias settling, using the worksheet above |
+| Short operating video | Startup sequence, controls/display, motor start/stop, and platter rotation |
+| Speed demonstration | Requested speed beside an independent measured speed; identify measurement method |
+| Audio demonstration | Cartridge and amplifier used, volume setting, startup behaviour, and any audible noise |
+
+Record the board revision, firmware commit, motor model, microstep/current settings, and mechanical drive ratio with the demo. Publish actual results, including limitations, when measured; do not infer speed accuracy or audio quality from a render or simulation.
 
 ## Troubleshooting
 
