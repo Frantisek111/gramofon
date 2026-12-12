@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101719">
+  <title data-cs="Nocturne MP 250 · Gramofon s řemínkovým pohonem">Nocturne MP 250 · Belt-drive turntable</title>
+  <meta name="description" content="Explore the Nocturne MP 250 turntable in five layers, from the 250 mm record to the electronics beneath the clear acrylic deck." data-cs="Prozkoumejte pět vrstev gramofonu Nocturne MP 250 od desky o průměru 250 mm po elektroniku pod průhledným akrylem.">
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+  </svg>
+  <a class="skip" href="#assembly" data-cs="Přejít na konstrukci">Skip to assembly</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="./mark.svg" alt="" width="44" height="40">Nocturne</a>
+      <nav aria-label="Sections" data-cs="Oddíly">
+        <a href="#assembly" data-cs="Konstrukce">Assembly</a>
+        <a href="#details" data-cs="Detaily">Details</a>
+        <a href="#specs" data-cs="Parametry">Specifications</a>
+      </nav>
+      <div class="languages interactive" role="group" aria-label="Language" data-cs="Jazyk">
+        <button aria-label="English" data-cs="Angličtina" aria-pressed="true" data-lang="en">EN</button>
+        <span aria-hidden="true"></span>
+        <button aria-label="Czech" data-cs="Čeština" aria-pressed="false" data-lang="cs">CS</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="name">
+      <div class="intro">
+        <p class="eyebrow model">MP 250 <span></span> <b data-cs="Gramofon">Turntable</b></p>
+        <h1 id="name">Nocturne</h1>
+        <p class="lede" data-cs="Gramofon pro desky o průměru 250 mm. Průhledným akrylem můžete sledovat řemínkový pohon i cestu signálu.">A belt-drive turntable for 250 mm records. Clear acrylic brings the mechanism and signal path into view.</p>
+        <a class="action" href="#assembly"><span>Explore the layers</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <img class="portrait" src="./assets/Gramofon.jpg" alt="Nocturne with a black record, clear case and brass controls" fetchpriority="high">
+      <div class="gallery interactive" role="group" aria-label="Product views" data-cs="Pohledy na gramofon">
+        <div class="arrows">
+          <button class="round" id="prev" aria-label="Previous view" data-cs="Předchozí pohled"><svg class="left" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="round" id="next" aria-label="Next view" data-cs="Další pohled"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <p class="counter"><span id="viewNumber">01</span><span class="meter"></span>03</p>
+        <p class="eyebrow" id="viewCaption" aria-live="polite"></p>
+      </div>
+    </section>
+    <section id="assembly" aria-labelledby="assemblyTitle">
+      <div class="stage wrap">
+        <div class="stageHead">
+          <h2 class="eyebrow" id="assemblyTitle" data-cs="Konstrukce">Assembly</h2>
+          <a href="#details"><span data-cs="Přejít na detaily">Skip to details</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="scene">
+          <img id="still" src="./assets/Gramofon.jpg" alt="Assembled turntable" data-cs="Sestavený gramofon">
+          <canvas hidden tabindex="0" aria-label="3D turntable. Drag or use arrow keys to rotate." data-cs="Gramofon ve 3D. Tažením nebo šipkami otáčíte modelem."></canvas>
+        </div>
+        <div class="stageText" aria-live="polite" aria-atomic="true">
+          <p class="eyebrow"><span id="stageNumber">01</span> / 05</p>
+          <h3 id="stageName">The assembly</h3>
+          <p id="stageCopy">A clear deck and four transparent sides reveal the structure above the black wooden base.</p>
+        </div>
+        <div class="stageFooter interactive">
+          <div class="steps" role="group" aria-label="Assembly stages" data-cs="Vrstvy gramofonu">
+            <button class="round" id="back" aria-label="Previous stage" data-cs="Předchozí vrstva"><svg class="left" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <div class="track"></div>
+            <button class="round" id="forward" aria-label="Next stage" data-cs="Další vrstva"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <p id="hint" role="status"></p>
+          <button id="homeView" hidden><svg aria-hidden="true"><use href="#reset"/></svg><span data-cs="Výchozí pohled">Reset view</span></button>
+        </div>
+      </div>
+    </section>
+    <section class="wrap" id="details" aria-labelledby="detailsTitle">
+      <h2 class="eyebrow" id="detailsTitle" data-cs="Detaily">Details</h2>
+      <article>
+        <img src="./assets/Controls.jpg" loading="lazy" alt="Three inlaid symbols beside the fluted volume dial" data-cs="Tři vykládané symboly vedle vroubkovaného ovladače hlasitosti">
+        <div>
+          <h3 data-cs="Na dotek">Under the fingertips</h3>
+          <p data-cs="Po obvodu ovladače hlasitosti je 60 jemných drážek. Mosazná ryska míří ke stupnici na akrylu. Vedle ní jsou tři tlačítka s vykládanými symboly pro přehrávání, zastavení a volbu režimu.">Sixty fine flutes run around the volume dial. Its brass index points to a scale on the acrylic. Three flush inlays mark the buttons for play, stop and mode.</p>
+        </div>
+      </article>
+      <article>
+        <img src="./assets/Arm.jpg" loading="lazy" alt="Tapered tonearm with a counterweight and manual cue lever" data-cs="Kuželové raménko s protizávažím a páčkou zvedáčku">
+        <div>
+          <h3 data-cs="Zvedáček raménka">The cue lever</h3>
+          <p data-cs="Malá páčka otáčí vačkou pod raménkem. Ta zvedne raménko nad drážku. Při pohybu páčky zpět klesá podpěra vlastní vahou.">A small lever turns a cam beneath the tonearm, lifting the stylus clear of the groove. As the lever returns, the support drops under its own weight.</p>
+        </div>
+      </article>
+    </section>
+    <section class="wrap" id="specs" aria-labelledby="specTitle">
+      <div>
+        <h2 id="specTitle" data-cs="Parametry">Specifications</h2>
+        <p data-cs="Rozměry vycházejí z konstrukčního návrhu. Přehrávání na fyzickém prototypu zatím nebylo ověřeno.">Dimensions come from the mechanical design. Playback has yet to be verified on a physical prototype.</p>
+      </div>
+      <dl>
+        <dt data-cs="Rozměry skříně">Case footprint</dt><dd>440 × 350 mm</dd>
+        <dt data-cs="Deska">Record</dt><dd>MP · Ø 250 mm</dd>
+        <dt data-cs="Talíř">Platter</dt><dd>Ø 246 mm</dd>
+        <dt data-cs="Pohon">Drive</dt><dd data-cs="Plochý řemínek">Flat belt</dd>
+        <dt data-cs="Řídicí modul">Controller</dt><dd>Raspberry Pi Pico 2</dd>
+        <dt data-cs="Zesilovač">Amplifier</dt><dd>Mono · TDA2030A</dd>
+      </dl>
+    </section>
+  </main>
+  <footer class="wrap"><img src="./mark.svg" alt="" width="40" height="36">Nocturne MP 250
+    <a href="#top"><span data-cs="Zpět nahoru">Back to top</span><svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>
