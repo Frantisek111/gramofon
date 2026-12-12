@@ -383,7 +383,7 @@ function renderer(gl, model, dispose) {
     }
     gl.drawElements(gl.TRIANGLES, batch.count, gl.UNSIGNED_INT, batch.offset);
   }
-  return (progress, yaw, pitch) => {
+  return (progress, yaw, pitch, zoom, horizontal, vertical) => {
     const offsets = separation(progress);
     if (progress !== previous) {
       sun = camera(bounds, offsets, -.82, 1.03, 1, .95);
@@ -396,7 +396,10 @@ function renderer(gl, model, dispose) {
       previous = progress;
     }
     const {drawingBufferWidth: w, drawingBufferHeight: h} = gl;
-    const lens = camera(bounds, offsets, yaw, pitch, w/h, .94);
+    const lens = camera(bounds, offsets, yaw, pitch, w/h, .94*zoom);
+    // Pan in fractions of the viewport, independent of pixel density.
+    lens.matrix[12] += 2*horizontal;
+    lens.matrix[13] -= 2*vertical;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0,0,w,h);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -443,7 +446,14 @@ export async function createViewer(canvas, url) {
   const model = await modelData(url);
   const dispose = [], events = new AbortController();
   const originalTouch = canvas.style.touchAction;
-  let draw, frame = 0, progress = 0, yaw = 0, pitch = 0, drag, disposed = false, previous;
+  let draw, frame = 0, progress = 0, yaw = 0, pitch = 0, disposed = false, previous;
+  let saved, moving = false, zoom = 1, horizontal = 0, vertical = 0;
+  const pointers = new Map();
+
+  function releasePointers() {
+    for (const id of pointers.keys()) if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+    pointers.clear();
+  }
 
   function destroy() {
     if (disposed) return;
@@ -452,7 +462,7 @@ export async function createViewer(canvas, url) {
     events.abort();
     observer.disconnect();
     canvas.style.touchAction = originalTouch;
-    if (drag && canvas.hasPointerCapture(drag.id)) canvas.releasePointerCapture(drag.id);
+    releasePointers();
     gl.useProgram(null);
     gl.bindVertexArray(null);
     for (const release of dispose.reverse()) release();
@@ -469,7 +479,7 @@ export async function createViewer(canvas, url) {
     if (!width || !height) return;
     const scale = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1800000 / (width*height)));
     const w = Math.max(1, Math.round(width*scale)), h = Math.max(1, Math.round(height*scale));
-    const state = [w, h, progress, yaw, pitch];
+    const state = [w, h, progress, yaw, pitch, zoom, horizontal, vertical];
     if (previous && state.every((x, i) => previous[i] === x)) return;
     previous = state;
     if (canvas.width !== w || canvas.height !== h) {
@@ -478,16 +488,59 @@ export async function createViewer(canvas, url) {
     }
     const portrait = clamp(1 - width/height, 0, .6);
     draw(progress, .48 - .21*progress + yaw,
-      clamp(.55 - .25*progress + pitch + portrait*.5*(1-progress), .06, 1.46));
+      clamp(.55 - .25*progress + pitch + portrait*.5*(1-progress), .06, 1.46),
+      zoom, horizontal, vertical);
   }
   function resize() {
     if (!disposed && !frame) frame = requestAnimationFrame(() => {
       try { render(); } catch (error) { fail(error); }
     });
   }
+  function notify() {
+    canvas.classList.toggle("move", moving);
+    canvas.dispatchEvent(new CustomEvent("viewchange", {detail:{zoom, moving}}));
+  }
+  function pan(x, y) {
+    const limit = (zoom - 1)/2;
+    horizontal = clamp(x, -limit, limit);
+    vertical = clamp(y, -limit, limit);
+    resize();
+  }
+  function zoomBy(factor, x=0, y=0, dx=0, dy=0) {
+    if (!saved || !Number.isFinite(factor) || factor <= 0) return;
+    const last = zoom;
+    zoom = clamp(zoom*factor, 1, 4);
+    if (zoom < 1.001) { zoom = 1; moving = false; }
+    // Keep the content beneath the pointer or pinch midpoint in place.
+    pan(x + dx + (horizontal-x)*zoom/last, y + dy + (vertical-y)*zoom/last);
+    notify();
+  }
+  function togglePan() {
+    if (!saved || zoom === 1) return;
+    moving = !moving;
+    notify();
+  }
+  function inspect(active) {
+    if (active === Boolean(saved) || disposed) return;
+    releasePointers();
+    if (active) {
+      saved = {yaw, pitch, progress};
+    } else {
+      ({yaw, pitch, progress} = saved);
+      saved = null;
+    }
+    canvas.style.touchAction = active ? "none" : "pan-y pinch-zoom";
+    moving = false;
+    zoom = 1;
+    pan(0, 0);
+    notify();
+  }
   function reset() {
     yaw = pitch = 0;
-    resize();
+    moving = false;
+    zoom = 1;
+    pan(0, 0);
+    notify();
   }
   function setProgress(value) {
     if (!Number.isFinite(value)) return;
@@ -507,24 +560,59 @@ export async function createViewer(canvas, url) {
   const on = (name, fn) => canvas.addEventListener(name, fn, {signal:events.signal});
   on("webglcontextlost", () => fail(new Error("WebGL context lost")));
   canvas.style.touchAction = "pan-y pinch-zoom";
+  canvas.addEventListener("wheel", e => {
+    if (!saved || e.ctrlKey || e.metaKey || !e.deltaY) return;
+    const box = canvas.getBoundingClientRect();
+    const pixels = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? box.height : 1);
+    e.preventDefault();
+    zoomBy(Math.exp(clamp(-pixels*.0025, -.6, .6)),
+      (e.clientX-box.left)/box.width-.5, (e.clientY-box.top)/box.height-.5);
+  }, {passive:false, signal:events.signal});
   on("pointerdown", e => {
-    if (!e.isPrimary || e.button !== 0) return;
-    drag = {id:e.pointerId, x:e.clientX, y:e.clientY};
+    if ((!saved && !e.isPrimary) || e.button !== 0 || pointers.size >= 2) return;
+    pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
     canvas.setPointerCapture(e.pointerId);
   });
   on("pointermove", e => {
-    if (drag?.id !== e.pointerId) return;
-    yaw -= (e.clientX - drag.x) * 4 / Math.max(canvas.clientWidth, 240);
-    if (e.pointerType !== "touch")
-      pitch = clamp(pitch + (e.clientY - drag.y)*.006, -.49, 1.16);
+    const drag = pointers.get(e.pointerId);
+    if (!drag) return;
+    const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
+    const box = canvas.getBoundingClientRect();
+    if (pointers.size === 2) {
+      const other = [...pointers.values()].find(p => p !== drag);
+      const old = Math.hypot(drag.x-other.x, drag.y-other.y);
+      const next = Math.hypot(e.clientX-other.x, e.clientY-other.y);
+      if (old > 4 && next > 4) {
+        zoomBy(next/old, ((drag.x+other.x)/2-box.left)/box.width-.5,
+          ((drag.y+other.y)/2-box.top)/box.height-.5, dx/(2*box.width), dy/(2*box.height));
+      }
+    } else if (moving || (saved && e.shiftKey && zoom > 1)) {
+      pan(horizontal + dx/box.width, vertical + dy/box.height);
+    } else {
+      yaw -= dx * 4 / Math.max(box.width, 240);
+      if (saved || e.pointerType !== "touch")
+        pitch = clamp(pitch + dy*.006, -.49, 1.16);
+    }
     drag.x = e.clientX;
     drag.y = e.clientY;
     resize();
   });
-  on("lostpointercapture", e => { if (drag?.id === e.pointerId) drag = null; });
+  for (const type of ["pointerup", "pointercancel", "lostpointercapture"])
+    on(type, e => pointers.delete(e.pointerId));
   on("keydown", e => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
+    if (saved && (moving || e.shiftKey) && zoom > 1 && e.key.startsWith("Arrow")) {
+      const dx = e.key === "ArrowLeft" ? -.06 : e.key === "ArrowRight" ? .06 : 0;
+      const dy = e.key === "ArrowUp" ? -.06 : e.key === "ArrowDown" ? .06 : 0;
+      pan(horizontal + dx, vertical + dy);
+      e.preventDefault();
+      return;
+    }
     switch (e.key) {
+      case "+":
+      case "=": if (!saved) return; zoomBy(1.25); break;
+      case "-": if (!saved) return; zoomBy(.8); break;
+      case "0": if (!saved) return; reset(); break;
       case "ArrowLeft": yaw -= .15; break;
       case "ArrowRight": yaw += .15; break;
       case "ArrowUp": pitch = Math.min(pitch+.1, 1.16); break;
@@ -537,5 +625,5 @@ export async function createViewer(canvas, url) {
     resize();
   });
   observer.observe(canvas);
-  return {setProgress, reset, resize, destroy};
+  return {setProgress, reset, resize, destroy, inspect, zoomBy, togglePan};
 }

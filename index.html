@@ -14,6 +14,11 @@
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
     <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+    <symbol id="pan" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4M18 8l4 4-4 4"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
   </svg>
   <a class="skip" href="#assembly" data-cs="Přejít na konstrukci">Skip to assembly</a>
   <header>
@@ -58,6 +63,8 @@
         <div class="scene">
           <img id="still" src="./assets/Gramofon.jpg" alt="Assembled turntable" data-cs="Sestavený gramofon">
           <canvas hidden tabindex="0" aria-label="3D turntable. Drag or use arrow keys to rotate." data-cs="Gramofon ve 3D. Tažením nebo šipkami otáčíte modelem."></canvas>
+          <button hidden id="inspect" class="round" aria-haspopup="dialog" aria-controls="inspector"
+            aria-label="Expand and zoom in 3D" data-cs="Zvětšit 3D náhled a přiblížit detaily"><svg aria-hidden="true"><use href="#expand"/></svg></button>
         </div>
         <div class="stageText" aria-live="polite" aria-atomic="true">
           <p class="eyebrow"><span id="stageNumber">01</span> / 05</p>
@@ -107,6 +114,36 @@
       </dl>
     </section>
   </main>
+  <dialog id="inspector" aria-labelledby="inspectorTitle">
+    <div class="inspectBar">
+      <p class="eyebrow" id="inspectNumber"></p>
+      <h2 id="inspectorTitle"></h2>
+      <div class="languages" role="group" aria-label="Language" data-cs="Jazyk">
+        <button aria-label="English" data-cs="Angličtina" aria-pressed="true" data-lang="en">EN</button>
+        <span aria-hidden="true"></span>
+        <button aria-label="Czech" data-cs="Čeština" aria-pressed="false" data-lang="cs">CS</button>
+      </div>
+      <button id="leave" class="round" aria-label="Close 3D view" data-cs="Zavřít 3D náhled"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="inspectModel">
+      <span id="inspectKeys" hidden data-cs="Zvětšení změníte klávesami plus a minus. S klávesou Shift můžete model posouvat šipkami. Klávesou Home obnovíte výchozí pohled a klávesou Escape náhled zavřete.">Use plus and minus to zoom. Hold Shift with the arrows to pan. Home resets the view and Escape closes it.</span>
+    </div>
+    <div class="inspectTools">
+      <div class="magnification">
+        <button id="zoomOut" class="round" aria-label="Zoom out" data-cs="Oddálit"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+        <span id="zoomValue">100%</span>
+        <button id="zoomIn" class="round" aria-label="Zoom in" data-cs="Přiblížit"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+        <button id="move" class="round" aria-label="Pan model" data-cs="Posouvat model" aria-pressed="false"><svg aria-hidden="true"><use href="#pan"/></svg></button>
+        <button id="fit" class="round" aria-label="Reset view" data-cs="Výchozí pohled"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+      </div>
+      <p id="inspectHint"></p>
+      <div class="scrub">
+        <button id="layerBack" class="round" aria-label="Previous stage" data-cs="Předchozí vrstva"><svg class="left" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <input id="separation" aria-label="Assembly separation" data-cs="Rozložení gramofonu" type="range" min="0" max="1000" step="1" value="0">
+        <button id="layerNext" class="round" aria-label="Next stage" data-cs="Další vrstva"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </dialog>
   <footer class="wrap"><img src="./mark.svg" alt="" width="40" height="36">Nocturne MP 250
     <a href="#top"><span data-cs="Zpět nahoru">Back to top</span><svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>

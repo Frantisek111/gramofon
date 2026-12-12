@@ -4,6 +4,9 @@ const scene = $('#assembly');
 const canvas = $('canvas');
 const still = $('#still');
 const track = $('.track');
+const dialog = $('#inspector');
+const slider = $('#separation');
+const inspect = $('#inspect');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const languages = document.querySelectorAll('[data-lang]');
 const texts = [...document.querySelectorAll('[data-cs]')].map(node => {
@@ -48,6 +51,7 @@ let shot = 0;
 let stage = 0;
 let progress = 0;
 let viewer;
+let returnPoint;
 let state = 'loading';
 const local = (en, cs) => lang === 'cs' ? cs : en;
 const url = name => './assets/' + name + '.jpg';
@@ -106,6 +110,9 @@ function translate(code) {
   for (const button of languages) button.setAttribute('aria-pressed', button.dataset.lang === lang);
   showPhoto(shot);
   updateStage();
+  for (const button of document.querySelectorAll('button.round[aria-label]'))
+    button.title = button.getAttribute('aria-label');
+  if (dialog.open) updateInspection();
   // Czech line breaks can move the start of the sticky section.
   if (pinned) scrollBy(0, offset()-top);
   try { localStorage.setItem('nocturne.language', code); } catch { /* Private browsing */ }
@@ -136,7 +143,7 @@ function select(i) {
 }
 
 function syncScroll() {
-  if (!scene.classList.contains('scroll-scene')) return;
+  if (dialog.open || !scene.classList.contains('scroll-scene')) return;
   const value = clamp(-offset()/range());
   if (Math.abs(value-progress) > .00001) setProgress(value);
 }
@@ -162,6 +169,8 @@ function layout() {
 
 function fail() {
   state = 'failed';
+  if (dialog.open) dialog.close();
+  inspect.hidden = true;
   viewer?.destroy();
   viewer = null;
   canvas.hidden = true;
@@ -184,9 +193,78 @@ async function load() {
     viewer.setProgress(progress);
     still.hidden = true;
     $('#homeView').hidden = false;
+    inspect.hidden = typeof dialog.showModal !== 'function';
     updateStage();
   } catch { fail(); }
 }
+
+// The same WebGL context is used at both sizes. A detached inspection has
+// its own separation amount and camera so the page keeps its scroll position.
+function updateInspection() {
+  const fraction = slider.valueAsNumber / 1000;
+  const i = Math.round(fraction * last);
+  const name = local(stages[i][1], stages[i][2]);
+  $('#inspectorTitle').textContent = name;
+  $('#inspectNumber').textContent = number(i) + ' / ' + number(last);
+  slider.style.setProperty('--amount', fraction*100+'%');
+  slider.setAttribute('aria-valuetext', name+' · '+Math.round(fraction*100)+'%');
+  const moving = $('#move').getAttribute('aria-pressed') === 'true';
+  const operation = moving ? local('Drag to pan.', 'Tažením posouváte model.')
+    : local('Drag to rotate. Pinch or use + to zoom.', 'Tažením otáčíte. Přibližte dvěma prsty nebo tlačítkem +.');
+  $('#inspectHint').textContent = operation + ' ' + local('Slide to separate.', 'Posuvníkem sestavu rozložíte.');
+  $('#layerBack').disabled = fraction === 0;
+  $('#layerNext').disabled = fraction === 1;
+  viewer?.setProgress(fraction);
+}
+
+function layer(direction) {
+  const value = slider.valueAsNumber * last / 1000;
+  const next = direction > 0 ? Math.floor(value)+1 : Math.ceil(value)-1;
+  slider.valueAsNumber = clamp(next/last) * 1000;
+  updateInspection();
+  if (!next || next === last) slider.focus({preventScroll:true});
+}
+
+inspect.onclick = () => {
+  if (!viewer || dialog.open) return;
+  const top = offset();
+  returnPoint = {top, pinned: scene.classList.contains('scroll-scene') && top <= 0 && top >= -range()};
+  slider.valueAsNumber = Math.round(progress * 1000);
+  dialog.showModal();
+  root.classList.add('inspecting');
+  $('.inspectModel').append(canvas);
+  canvas.setAttribute('aria-describedby', 'inspectHint inspectKeys');
+  viewer.inspect(true);
+  updateInspection();
+  canvas.focus({preventScroll:true});
+};
+dialog.addEventListener('close', () => {
+  root.classList.remove('inspecting');
+  inspect.before(canvas);
+  canvas.removeAttribute('aria-describedby');
+  viewer?.inspect(false);
+  // Refit if the phone rotated or the language changed during inspection.
+  if (returnPoint.pinned && scene.classList.contains('scroll-scene')) select(progress*last);
+  else scrollBy({top:offset()-returnPoint.top, behavior:'instant'});
+  viewer?.resize();
+  (viewer ? inspect : track.children[stage]).focus({preventScroll:true});
+});
+canvas.addEventListener('viewchange', ({detail:{zoom, moving}}) => {
+  if (!dialog.open) return;
+  $('#zoomValue').textContent = Math.round(zoom*100)+'%';
+  $('#zoomOut').disabled = $('#move').disabled = zoom === 1;
+  $('#zoomIn').disabled = zoom === 4;
+  $('#move').setAttribute('aria-pressed', moving);
+  updateInspection();
+});
+$('#leave').onclick = () => dialog.close();
+$('#zoomOut').onclick = () => viewer?.zoomBy(.8);
+$('#zoomIn').onclick = () => viewer?.zoomBy(1.25);
+$('#move').onclick = () => viewer?.togglePan();
+$('#fit').onclick = () => viewer?.reset();
+$('#layerNext').onclick = () => layer(1);
+$('#layerBack').onclick = () => layer(-1);
+slider.oninput = updateInspection;
 
 root.classList.add('js');
 stages.forEach((_, i) => {
