@@ -27,7 +27,9 @@ const shots = {
 const gallery = [
   ['Gramofon', 'Front view', 'Pohled zepředu'],
   ['Clear', 'Rear view', 'Pohled zezadu'],
-  ['Signature', 'Signature', 'Znak modelu']
+  ['Signature', 'Signature', 'Znak modelu'],
+  ['Drive', 'Belt drive', 'Řemínkový pohon'],
+  ['Interior', 'Inside the case', 'Vnitřní uspořádání']
 ];
 const stages = [
   ['Gramofon', 'The assembly', 'Celá sestava',
@@ -80,6 +82,7 @@ let lang = 'en';
 let shot = 0;
 let stage = 0;
 let progress = 0;
+let stageAligned = false;
 let viewer;
 let returnPoint;
 let state = 'loading';
@@ -98,6 +101,7 @@ function showPhoto(i) {
   photo($('.portrait'), name);
   $('#viewCaption').textContent = local(en, cs);
   $('#viewNumber').textContent = number(shot);
+  $('#viewTotal').textContent = number(gallery.length-1);
   $('.meter').style.setProperty('--fill', (shot+1)*100/gallery.length + '%');
 }
 
@@ -114,7 +118,15 @@ function updateStage() {
   $('#stageNumber').textContent = number(stage);
   $('#stageName').textContent = local(title, titleCs);
   $('#stageCopy').textContent = local(copy, copyCs);
-  if (!viewer) photo(still, name);
+  if (state === 'failed') {
+    const layer = url('Layer'+number(stage));
+    // Keep an alternate photograph available even on a partial download.
+    still.onerror = () => { still.onerror = null; photo(still, name); };
+    if (still.getAttribute('src') !== layer) still.src = layer;
+    still.alt = local('Assembly stage ', 'Vrstva sestavy ') + number(stage) + ' · ' + local(title, titleCs);
+  } else if (!viewer) {
+    photo(still, 'Gramofon');
+  }
   $('#hint').textContent = instruction();
   $('.action span').textContent = state === 'failed'
     ? local('Explore the layers', 'Prozkoumat vrstvy')
@@ -130,7 +142,7 @@ function updateStage() {
 
 function translate(code) {
   const top = offset();
-  const pinned = scene.classList.contains('scroll-scene') && top <= 0 && top >= -range();
+  const pinned = aligned(top);
   lang = code;
   root.lang = code;
   for (const item of texts) {
@@ -155,6 +167,7 @@ function translate(code) {
 // Scroll distance is independent of translated text and the camera orbit.
 const range = () => scene.offsetHeight - $('.stage').offsetHeight;
 const offset = () => scene.getBoundingClientRect().top - $('header').offsetHeight;
+const aligned = top => top <= 1 && top >= -range()-1;
 const clamp = x => Math.max(0, Math.min(1, x));
 
 function setProgress(value) {
@@ -177,8 +190,11 @@ function select(i) {
 }
 
 function syncScroll() {
-  if (dialog.open || !scene.classList.contains('scroll-scene')) return;
-  const value = clamp(-offset()/range());
+  if (dialog.open) return;
+  const top = offset();
+  stageAligned = aligned(top);
+  if (!scene.classList.contains('scroll-scene')) return;
+  const value = clamp(-top/range());
   if (Math.abs(value-progress) > .00001) setProgress(value);
 }
 
@@ -189,7 +205,11 @@ function layout() {
   const bottom = scene.getBoundingClientRect().bottom;
   const y = scrollY;
   scene.classList.toggle('scroll-scene', sticky);
-  if (old !== sticky && top <= 0) {
+  if (stageAligned && !dialog.open) {
+    // Keep the inspected layer in frame across rotation and text reflow.
+    // In reduced motion the scene is a single screen with zero scroll range.
+    scrollBy({top: offset() + progress*range(), behavior:'instant'});
+  } else if (old !== sticky && top <= 0) {
     // Removing the long scroll region can clamp scrollY immediately.
     // Preserve the model or the distance past it, even at the last stage.
     const end = scene.getBoundingClientRect().bottom + scrollY;
@@ -264,7 +284,7 @@ function layer(direction) {
 inspect.onclick = () => {
   if (!viewer || dialog.open) return;
   const top = offset();
-  returnPoint = {top, pinned: scene.classList.contains('scroll-scene') && top <= 0 && top >= -range()};
+  returnPoint = {top, pinned: aligned(top)};
   slider.valueAsNumber = Math.round(progress * 1000);
   dialog.showModal();
   root.classList.add('inspecting');
@@ -280,8 +300,8 @@ dialog.addEventListener('close', () => {
   canvas.removeAttribute('aria-describedby');
   viewer?.inspect(false);
   // Refit if the phone rotated or the language changed during inspection.
-  if (returnPoint.pinned && scene.classList.contains('scroll-scene')) select(progress*last);
-  else scrollBy({top:offset()-returnPoint.top, behavior:'instant'});
+  const target = returnPoint.pinned ? -progress*range() : returnPoint.top;
+  scrollBy({top:offset()-target, behavior:'instant'});
   viewer?.resize();
   (viewer ? inspect : track.children[stage]).focus({preventScroll:true});
 });
@@ -319,6 +339,11 @@ for (const button of languages) button.addEventListener('click', () => {
 });
 $('#prev').onclick = () => showPhoto(shot-1);
 $('#next').onclick = () => showPhoto(shot+1);
+$('.gallery').addEventListener('keydown', event => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  showPhoto(shot+(event.key === 'ArrowLeft' ? -1 : 1));
+});
 function step(button, delta) {
   const focused = document.activeElement === button;
   select(stage+delta);
