@@ -28,6 +28,78 @@ function family(group, name) {
   return "electronics";
 }
 
+// Inspection groups follow the physical function, independently of the
+// rigid motion groups. The belt moves with its pulleys, for example.
+function identify(group, name) {
+  if (group === "06 Service routes") return "wiring";
+  if (group === "02 Light channels") return "lights";
+  if (/^(Reference_MP|MP_Label)/.test(name)) return "record";
+  if (name === "Mat") return "mat";
+  if (name.startsWith("Platter")) return "platter";
+  if (/^(Flat_belt|Subplatter|Motor_pulley)/.test(name)) return "belt";
+  if (name.startsWith("Motor")) return "motor";
+  if (/^(Journal|Thrust|Spindle)/.test(name)) return "bearing";
+  if (/^(AS5600|Encoder)/.test(name)) return "encoder";
+  if (/^(Cue_|Rest_)/.test(name)) return "cue";
+  if (/^(Cartridge|Stylus|Headshell)/.test(name)) return "pickup";
+  if (group === "03 Transport") return "tonearm";
+  if (/^(Clear acrylic deck|Champagne reveal|Signature )/.test(name)) return "deck";
+  if (/^(Removable floor|Recessed foot|Isolator|Foot pad)/.test(name)) return "base";
+  if (/^(M3_|Bonded insert|Floor screw)/.test(name)) return "mounts";
+  if (/^(Clear control|Lens line|B[123]_)/.test(name)) return "controls";
+  if (group === "01 Casework") return "walls";
+  if (/^(Grille |Speaker_)/.test(name)) return "speaker";
+  if (/^(GC9A01|Display )/.test(name)) return "screen";
+  if (/^(Volume_|Dial )/.test(name)) return "volume";
+  if (name.startsWith("TB6600")) return "driver";
+  if (name.startsWith("TDA2030A")) return "amp";
+  if (name.startsWith("DC_")) return "power";
+  return "controller";
+}
+
+// On a tap only, project the indexed triangles under the pointer. Reject
+// entire bounding boxes first. A solid visible through clear acrylic takes
+// precedence over the panel, which is selectable against empty space.
+function pick({bounds, points, order}, {matrix:m, offsets}, x, y) {
+  let nearest = Infinity, glass = Infinity, opaqueId = "", clearId = "";
+  for (const box of bounds) {
+    const [dx,dy,dz,angle=0] = offsets[box.key];
+    const c = Math.cos(angle), s = Math.sin(angle);
+    const [u,v,w] = box.mid, [hx,hy,hz] = box.half;
+    const ax = c*m[0]-s*m[8], ay = m[4], az = s*m[0]+c*m[8];
+    const bx = c*m[1]-s*m[9], by = m[5], bz = s*m[1]+c*m[9];
+    const a = m[0]*dx+m[4]*dy+m[8]*dz+m[12]-x;
+    const b = m[1]*dx+m[5]*dy+m[9]*dz+m[13]-y;
+    if (Math.abs(ax*u+ay*v+az*w+a) > Math.abs(ax)*hx+Math.abs(ay)*hy+Math.abs(az)*hz ||
+        Math.abs(bx*u+by*v+bz*w+b) > Math.abs(bx)*hx+Math.abs(by)*hy+Math.abs(bz)*hz) continue;
+    const cx = c*m[2]-s*m[10], cy = m[6], cz = s*m[2]+c*m[10];
+    const d = m[2]*dx+m[6]*dy+m[10]*dz+m[14];
+    for (let t=box.first; t<box.end; t+=3) {
+      const i = order[t]*8, j = order[t+1]*8, k = order[t+2]*8;
+      const x0 = ax*points[i]+ay*points[i+1]+az*points[i+2]+a;
+      const y0 = bx*points[i]+by*points[i+1]+bz*points[i+2]+b;
+      const x1 = ax*points[j]+ay*points[j+1]+az*points[j+2]+a;
+      const y1 = bx*points[j]+by*points[j+1]+bz*points[j+2]+b;
+      const x2 = ax*points[k]+ay*points[k+1]+az*points[k+2]+a;
+      const y2 = bx*points[k]+by*points[k+1]+bz*points[k+2]+b;
+      const q0 = x1*y2-x2*y1, q1 = x2*y0-x0*y2, q2 = x0*y1-x1*y0;
+      if (Math.min(q0,q1,q2) < 0 && Math.max(q0,q1,q2) > 0) continue;
+      const area = q0+q1+q2;
+      if (Math.abs(area) < 1e-14) continue;
+      const z0 = cx*points[i]+cy*points[i+1]+cz*points[i+2];
+      const z1 = cx*points[j]+cy*points[j+1]+cz*points[j+2];
+      const z2 = cx*points[k]+cy*points[k+1]+cz*points[k+2];
+      const z = (z0*q0+z1*q1+z2*q2)/area+d;
+      if (box.transparent) {
+        if (z < glass) { glass = z; clearId = box.part; }
+      } else if (z < nearest) {
+        nearest = z; opaqueId = box.part;
+      }
+    }
+  }
+  return opaqueId || clearId;
+}
+
 function separation(progress) {
   const t = progress * 4;
   const disc = ease((t - .30) / .70), drive = ease(t - 1);
@@ -107,14 +179,16 @@ async function modelData(url) {
       check(pos.length === norm.length && (!uv || uv.length * 3 === pos.length * 2) &&
         indices.length % 3 === 0 && (p.mode ?? 4) === 4);
       const key = family(group.name, mesh.name);
+      const part = identify(group.name, mesh.name);
       const transparent = material.alphaMode === "BLEND";
-      const batchId = transparent ? mesh.name : key + "/" + p.material;
+      const batchId = transparent ? mesh.name : key + "/" + p.material + "/" + part;
       const {min, max} = doc.accessors[attr.POSITION];
       check([...min, ...max].every(Number.isFinite));
-      const box = {key, mid: min.map((v, i) => (v + max[i]) / 2), half: min.map((v, i) => (max[i] - v) / 2)};
+      const box = {key, part, transparent, mid: min.map((v, i) => (v + max[i]) / 2),
+                   half: min.map((v, i) => (max[i] - v) / 2)};
       bounds.push(box);
-      if (!batches.has(batchId)) batches.set(batchId, {key, material, transparent, box, meshes: []});
-      batches.get(batchId).meshes.push({pos, norm, uv, indices});
+      if (!batches.has(batchId)) batches.set(batchId, {key, part, material, transparent, box, meshes: []});
+      batches.get(batchId).meshes.push({pos, norm, uv, indices, box});
       vertices += pos.length / 3;
       elements += indices.length;
     }
@@ -125,7 +199,9 @@ async function modelData(url) {
   let v = 0, e = 0;
   for (const batch of batches.values()) {
     batch.offset = e * 4;
-    for (const {pos, norm, uv, indices} of batch.meshes) {
+    for (const {pos, norm, uv, indices, box} of batch.meshes) {
+      box.first = e;
+      box.end = e + indices.length;
       for (let i = 0; i < indices.length; i++) {
         check(indices[i] < pos.length / 3);
         order[e++] = indices[i] + v;
@@ -211,7 +287,7 @@ uniform mat4 shadow;
 uniform sampler2DShadow depthMap;
 uniform sampler2D artwork;
 uniform vec4 base;
-uniform float metal, rough;
+uniform float metal, rough, emphasis;
 uniform int mapKind;
 out vec4 color;
 
@@ -254,7 +330,10 @@ void main(){
     float sheen=clamp(.70*edge+.07*strip+.13*rim+.075*streak,0.,.75);
     float alpha=base.a*.45+sheen;
     if(!gl_FrontFacing)alpha*=.32;
-    color=vec4(clamp(vec3(.36,.51,.55)+studio*.21+edge*.3,0.,1.),alpha);
+    vec3 surface=clamp(vec3(.36,.51,.55)+studio*.21+edge*.3,0.,1.);
+    if(emphasis>0.){surface=mix(surface,vec3(.96,.72,.36),.68);alpha+=.16;}
+    if(emphasis<0.)alpha*=.6;
+    color=vec4(surface,alpha);
     return;
   }
   float key=max(0.,dot(n,light));
@@ -270,7 +349,10 @@ void main(){
     float radiance=pow(abs(dot(normalize(d),normalize(eye.xz+vec2(.13,-.04)))),18.);
     lit+=vec3(.12,.145,.18)*radiance*(1.-r);
   }
-  color=vec4(pow(lit/(1.+.42*lit),vec3(1./2.2)),1.);
+  vec3 surface=pow(lit/(1.+.42*lit),vec3(1./2.2));
+  if(emphasis>0.)surface=mix(surface,vec3(1.,.75,.39),.34+.42*edge);
+  if(emphasis<0.)surface*=.59;
+  color=vec4(surface,1.);
 }`;
 
 
@@ -366,7 +448,7 @@ function renderer(gl, model, dispose) {
   const opaque = model.batches.filter(b => !b.transparent);
   const glass = model.batches.filter(b => b.transparent);
   const {bounds} = model;
-  let previous, sun, firstDraw = true;
+  let previous, sun, selected, firstDraw = true;
   function paint(batch, u, offsets) {
     const [x,y,z,turn=0] = offsets[batch.key];
     gl.uniform3f(u.offset, x,y,z);
@@ -380,10 +462,12 @@ function renderer(gl, model, dispose) {
       gl.uniform3fv(u.emission, emissiveFactor || [0,0,0]);
       gl.uniform1f(u.metal, pbr.metallicFactor);
       gl.uniform1f(u.rough, pbr.roughnessFactor);
+      gl.uniform1f(u.emphasis, selected ? (batch.part === selected ? 1 : -1) : 0);
     }
     gl.drawElements(gl.TRIANGLES, batch.count, gl.UNSIGNED_INT, batch.offset);
   }
-  return (progress, yaw, pitch, zoom, horizontal, vertical) => {
+  return (progress, yaw, pitch, zoom, horizontal, vertical, part) => {
+    selected = part;
     const offsets = separation(progress);
     if (progress !== previous) {
       sun = camera(bounds, offsets, -.82, 1.03, 1, .95);
@@ -437,6 +521,7 @@ function renderer(gl, model, dispose) {
       check(gl.getError() === gl.NO_ERROR, "WebGL draw failed");
       firstDraw = false;
     }
+    return {matrix: lens.matrix, offsets};
   };
 }
 
@@ -448,11 +533,14 @@ export async function createViewer(canvas, url) {
   const originalTouch = canvas.style.touchAction;
   let draw, frame = 0, progress = 0, yaw = 0, pitch = 0, disposed = false, previous;
   let saved, moving = false, zoom = 1, horizontal = 0, vertical = 0;
+  let projection, selected = "", tap;
+  const parts = new Set(model.bounds.map(box => box.part));
   const pointers = new Map();
 
   function releasePointers() {
     for (const id of pointers.keys()) if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
     pointers.clear();
+    tap = null;
   }
 
   function destroy() {
@@ -479,7 +567,7 @@ export async function createViewer(canvas, url) {
     if (!width || !height) return;
     const scale = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1800000 / (width*height)));
     const w = Math.max(1, Math.round(width*scale)), h = Math.max(1, Math.round(height*scale));
-    const state = [w, h, progress, yaw, pitch, zoom, horizontal, vertical];
+    const state = [w, h, progress, yaw, pitch, zoom, horizontal, vertical, selected];
     if (previous && state.every((x, i) => previous[i] === x)) return;
     previous = state;
     if (canvas.width !== w || canvas.height !== h) {
@@ -487,9 +575,9 @@ export async function createViewer(canvas, url) {
       canvas.height = h;
     }
     const portrait = clamp(1 - width/height, 0, .6);
-    draw(progress, .48 - .21*progress + yaw,
+    projection = draw(progress, .48 - .21*progress + yaw,
       clamp(.55 - .25*progress + pitch + portrait*.5*(1-progress), .06, 1.46),
-      zoom, horizontal, vertical);
+      zoom, horizontal, vertical, selected);
   }
   function resize() {
     if (!disposed && !frame) frame = requestAnimationFrame(() => {
@@ -498,7 +586,13 @@ export async function createViewer(canvas, url) {
   }
   function notify() {
     canvas.classList.toggle("move", moving);
-    canvas.dispatchEvent(new CustomEvent("viewchange", {detail:{zoom, moving}}));
+    canvas.dispatchEvent(new CustomEvent("viewchange", {detail:{zoom, moving, selected}}));
+  }
+  function highlight(part) {
+    if (!saved) return;
+    selected = parts.has(part) ? part : "";
+    notify();
+    resize();
   }
   function pan(x, y) {
     const limit = (zoom - 1)/2;
@@ -530,6 +624,7 @@ export async function createViewer(canvas, url) {
       saved = null;
     }
     canvas.style.touchAction = active ? "none" : "pan-y pinch-zoom";
+    selected = "";
     moving = false;
     zoom = 1;
     pan(0, 0);
@@ -537,6 +632,7 @@ export async function createViewer(canvas, url) {
   }
   function reset() {
     yaw = pitch = 0;
+    selected = "";
     moving = false;
     zoom = 1;
     pan(0, 0);
@@ -571,11 +667,13 @@ export async function createViewer(canvas, url) {
   on("pointerdown", e => {
     if ((!saved && !e.isPrimary) || e.button !== 0 || pointers.size >= 2) return;
     pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    tap = saved && pointers.size === 1 && !moving ? {x:e.clientX, y:e.clientY} : null;
     canvas.setPointerCapture(e.pointerId);
   });
   on("pointermove", e => {
     const drag = pointers.get(e.pointerId);
     if (!drag) return;
+    if (tap && Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>5) tap = null;
     const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
     const box = canvas.getBoundingClientRect();
     if (pointers.size === 2) {
@@ -596,6 +694,16 @@ export async function createViewer(canvas, url) {
     drag.x = e.clientX;
     drag.y = e.clientY;
     resize();
+  });
+  on("pointerup", e => {
+    if (tap && projection && saved && pointers.has(e.pointerId) &&
+        Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<=5) {
+      const rect = canvas.getBoundingClientRect();
+      const part = pick(model, projection,
+        (e.clientX-rect.left)*2/rect.width-1, 1-(e.clientY-rect.top)*2/rect.height);
+      highlight(part === selected ? "" : part);
+    }
+    tap = null;
   });
   for (const type of ["pointerup", "pointercancel", "lostpointercapture"])
     on(type, e => pointers.delete(e.pointerId));
@@ -625,5 +733,5 @@ export async function createViewer(canvas, url) {
     resize();
   });
   observer.observe(canvas);
-  return {setProgress, reset, resize, destroy, inspect, zoomBy, togglePan};
+  return {setProgress, reset, resize, destroy, inspect, zoomBy, togglePan, highlight, parts};
 }

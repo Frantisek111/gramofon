@@ -7,8 +7,8 @@
   <title data-cs="Nocturne MP 250 · Gramofon s řemínkovým pohonem">Nocturne MP 250 · Belt-drive turntable</title>
   <meta name="description" content="Explore the Nocturne MP 250 turntable in five layers, from the 250 mm record to the electronics beneath the clear acrylic deck." data-cs="Prozkoumejte pět vrstev gramofonu Nocturne MP 250 od desky o průměru 250 mm po elektroniku pod průhledným akrylem.">
   <link rel="icon" href="./mark.svg">
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.js"></script>
+  <link rel="stylesheet" href="./style.css?v=3">
+  <script type="module" src="./app.js?v=3"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -136,7 +136,13 @@
         <button id="move" class="round" aria-label="Pan model" data-cs="Posouvat model" aria-pressed="false"><svg aria-hidden="true"><use href="#pan"/></svg></button>
         <button id="fit" class="round" aria-label="Reset view" data-cs="Výchozí pohled"><svg aria-hidden="true"><use href="#reset"/></svg></button>
       </div>
-      <p id="inspectHint"></p>
+      <div class="partInfo">
+        <div class="partMenu">
+          <select id="part" aria-label="Highlight a part" data-cs="Zvýraznit součást"></select>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>
+        </div>
+        <p id="inspectHint" role="status"></p>
+      </div>
       <div class="scrub">
         <button id="layerBack" class="round" aria-label="Previous stage" data-cs="Předchozí vrstva"><svg class="left" aria-hidden="true"><use href="#arrow"/></svg></button>
         <input id="separation" aria-label="Assembly separation" data-cs="Rozložení gramofonu" type="range" min="0" max="1000" step="1" value="0">

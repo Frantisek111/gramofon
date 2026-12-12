@@ -7,6 +7,7 @@ const track = $('.track');
 const dialog = $('#inspector');
 const slider = $('#separation');
 const inspect = $('#inspect');
+const partMenu = $('#part');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const languages = document.querySelectorAll('[data-lang]');
 const texts = [...document.querySelectorAll('[data-cs]')].map(node => {
@@ -46,6 +47,35 @@ const stages = [
     'Na odnímatelné základně je řídicí deska s modulem Pico 2, samostatný budič motoru a mono zesilovač předního reproduktoru.']
 ];
 const last = stages.length-1;
+// Labels and measured design details for keyboard selection and mesh hits.
+// The stage text describes the broader sequence independently.
+const parts = {
+  record: ['MP record', 'Gramodeska MP', 'Ø 250 mm · 2 mm overhang per side', 'Ø 250 mm · přesah 2 mm na každé straně'],
+  mat: ['Felt mat', 'Plstěná podložka', 'Ø 242 mm · 3 mm thick', 'Ø 242 mm · tloušťka 3 mm'],
+  platter: ['Platter', 'Talíř', 'Ø 246 mm · aluminium with a brass band', 'Ø 246 mm · hliník s mosazným páskem'],
+  belt: ['Belt drive', 'Řemínkový pohon', '12 mm pulley · 144 mm drum', 'Řemenice 12 mm · buben 144 mm'],
+  bearing: ['Spindle and bearing', 'Vřeteno a ložisko', '10 mm journal · 7.1 mm record pin', 'Čep 10 mm · středicí kolík 7,1 mm'],
+  motor: ['Motor and slide', 'Motor a posuv', '±3 mm travel for belt tension', 'Posuv ±3 mm pro napnutí řemínku'],
+  encoder: ['Rotation sensor', 'Snímač otáčení', 'AS5600 below the spindle', 'AS5600 pod vřetenem'],
+  tonearm: ['Tonearm', 'Raménko', '220.22 mm from pivot to stylus', 'Od čepu k hrotu 220,22 mm'],
+  cue: ['Cue lever and rest', 'Zvedáček a stojánek', '4.59 mm stroke · 5° arm lift', 'Zdvih 4,59 mm · úhel zdvihu 5°'],
+  pickup: ['Cartridge', 'Přenoska', 'Adjustable carrier · ±3 mm travel', 'Nastavitelný držák · posuv ±3 mm'],
+  deck: ['Clear deck', 'Horní deska', '12 mm acrylic · 1.2 mm brass reveal', 'Akrylát 12 mm · mosazný lem 1,2 mm'],
+  walls: ['Clear sides', 'Průhledné stěny', 'Four walls · 22 mm outer corner radius', 'Čtyři stěny · vnější poloměr rohů 22 mm'],
+  speaker: ['Speaker and grille', 'Reproduktor a mřížka', '20 bronze ribs · 19 openings', '20 bronzových žeber · 19 otvorů'],
+  controls: ['Front controls', 'Ovládací panel', 'Play · Stop · Mode', 'Přehrávání · Zastavení · Režim'],
+  screen: ['Round display', 'Kulatý displej', 'GC9A01 · 33 mm viewing aperture', 'GC9A01 · otvor o průměru 33 mm'],
+  volume: ['Volume dial', 'Ovladač hlasitosti', '60 flutes · 31 scale marks', '60 drážek · 31 rysek na stupnici'],
+  controller: ['Controller', 'Řídicí deska', '100 × 80 mm · Raspberry Pi Pico 2', '100 × 80 mm · Raspberry Pi Pico 2'],
+  driver: ['Motor driver', 'Budič motoru', 'Stepper driver at the rear left', 'Budič krokového motoru vlevo vzadu'],
+  amp: ['Amplifier', 'Zesilovač', 'TDA2030A · one audio channel', 'TDA2030A · jeden zvukový kanál'],
+  power: ['Power inlet', 'Napájecí konektor', 'Rear panel · 12 V DC', 'Zadní stěna · 12 V DC'],
+  wiring: ['Wiring', 'Kabeláž', '20 routes · 10 split cable clips', '20 tras · 10 dělených příchytek'],
+  lights: ['Lighting', 'Osvětlení', 'Six light bars · 3000 K', 'Šest světelných lišt · 3000 K'],
+  base: ['Removable base', 'Odnímatelné dno', '6 mm floor · four isolation feet', 'Dno 6 mm · čtyři tlumicí nožky'],
+  mounts: ['Mounting hardware', 'Spojovací materiál', 'Six floor screws · four PCB spacers', 'Šest šroubů dna · čtyři sloupky řídicí desky']
+};
+
 let lang = 'en';
 let shot = 0;
 let stage = 0;
@@ -108,6 +138,10 @@ function translate(code) {
     else item.node.textContent = item[code];
   }
   for (const button of languages) button.setAttribute('aria-pressed', button.dataset.lang === lang);
+  const picked = partMenu.value;
+  partMenu.replaceChildren(new Option(local('Tap or choose a part', 'Vyberte součást'), ''));
+  for (const [id, [en, cs]] of Object.entries(parts)) partMenu.add(new Option(local(en, cs), id));
+  partMenu.value = picked;
   showPhoto(shot);
   updateStage();
   for (const button of document.querySelectorAll('button.round[aria-label]'))
@@ -183,7 +217,7 @@ async function load() {
   // A missing module, unavailable WebGL or failed model request must leave
   // the language switch, stage buttons and local photography usable.
   try {
-    const {createViewer} = await import('./viewer.js');
+    const {createViewer} = await import('./viewer.js?v=3');
     canvas.hidden = false;
     const instance = await createViewer(canvas, './assets/Gramofon.glb');
     if (state === 'failed') return instance.destroy();
@@ -209,9 +243,11 @@ function updateInspection() {
   slider.style.setProperty('--amount', fraction*100+'%');
   slider.setAttribute('aria-valuetext', name+' · '+Math.round(fraction*100)+'%');
   const moving = $('#move').getAttribute('aria-pressed') === 'true';
-  const operation = moving ? local('Drag to pan.', 'Tažením posouváte model.')
+  const detail = parts[partMenu.value];
+  const caption = detail ? local(detail[2], detail[3])
+    : moving ? local('Drag to pan. Slide to separate.', 'Tažením posouváte model. Posuvníkem jej rozložíte.')
     : local('Drag to rotate. Pinch or use + to zoom.', 'Tažením otáčíte. Přibližte dvěma prsty nebo tlačítkem +.');
-  $('#inspectHint').textContent = operation + ' ' + local('Slide to separate.', 'Posuvníkem sestavu rozložíte.');
+  if ($('#inspectHint').textContent !== caption) $('#inspectHint').textContent = caption;
   $('#layerBack').disabled = fraction === 0;
   $('#layerNext').disabled = fraction === 1;
   viewer?.setProgress(fraction);
@@ -249,8 +285,9 @@ dialog.addEventListener('close', () => {
   viewer?.resize();
   (viewer ? inspect : track.children[stage]).focus({preventScroll:true});
 });
-canvas.addEventListener('viewchange', ({detail:{zoom, moving}}) => {
+canvas.addEventListener('viewchange', ({detail:{zoom, moving, selected}}) => {
   if (!dialog.open) return;
+  partMenu.value = selected;
   $('#zoomValue').textContent = Math.round(zoom*100)+'%';
   $('#zoomOut').disabled = $('#move').disabled = zoom === 1;
   $('#zoomIn').disabled = zoom === 4;
@@ -265,6 +302,7 @@ $('#fit').onclick = () => viewer?.reset();
 $('#layerNext').onclick = () => layer(1);
 $('#layerBack').onclick = () => layer(-1);
 slider.oninput = updateInspection;
+partMenu.onchange = () => viewer?.highlight(partMenu.value);
 
 root.classList.add('js');
 stages.forEach((_, i) => {
@@ -272,7 +310,13 @@ stages.forEach((_, i) => {
   button.addEventListener('click', () => select(i));
   track.append(button);
 });
-for (const button of languages) button.addEventListener('click', () => translate(button.dataset.lang));
+for (const button of languages) button.addEventListener('click', () => {
+  translate(button.dataset.lang);
+  // A shared link should open in the same language, even without storage.
+  const link = new URL(location.href);
+  link.searchParams.set('lang', lang);
+  try { history.replaceState(history.state, '', link); } catch { /* Optional inside sandboxed frames. */ }
+});
 $('#prev').onclick = () => showPhoto(shot-1);
 $('#next').onclick = () => showPhoto(shot+1);
 function step(button, delta) {
@@ -293,12 +337,20 @@ $('.steps').addEventListener('keydown', event => {
 canvas.addEventListener('viewererror', fail);
 let saved;
 try { saved = localStorage.getItem('nocturne.language'); } catch { /* Storage is optional */ }
-translate(saved === 'cs' ? 'cs' : 'en');
+const requested = new URL(location.href).searchParams.get('lang');
+translate(['cs', 'en'].includes(requested) ? requested : saved === 'cs' ? 'cs' : 'en');
 layout();
 motion.addEventListener('change', layout);
 window.addEventListener('resize', layout);
 window.addEventListener('pageshow', layout);
 window.addEventListener('scroll', syncScroll, {passive: true});
+function openExplodedLink() {
+  if (location.hash !== '#exploded' || dialog.open) return;
+  scene.scrollIntoView({block:'start', behavior:'instant'});
+  select(last);
+}
+window.addEventListener('hashchange', openExplodedLink);
+window.addEventListener('pageshow', event => { if (!event.persisted) openExplodedLink(); });
 
 const near = new IntersectionObserver(entries => {
   if (entries.some(entry => entry.isIntersecting)) {
