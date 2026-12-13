@@ -57,6 +57,14 @@ function identify(group, name) {
   return "controller";
 }
 
+// A full set of fasteners spans 430 mm. Preserve all installed positions
+// in the assembly and put one example of each stack side by side for detail.
+function fixingSample(name, centre) {
+  const index = [/^(Floor screw|Bonded insert) 1$/, /^M3_(Spacer|Flathead|Nut)_0$/,
+                 /^M3_Flathead_4$/, /^M3_(Flathead|Nut)_6$/].findIndex(re => re.test(name));
+  if (index >= 0) return [(index-1.5)*.011-centre[0], 0, -centre[2]];
+}
+
 // On a tap only, project the indexed triangles under the pointer. Reject
 // entire bounding boxes first. A solid visible through clear acrylic takes
 // precedence over the panel, which is selectable against empty space.
@@ -181,11 +189,12 @@ async function modelData(url) {
       const key = family(group.name, mesh.name);
       const part = identify(group.name, mesh.name);
       const transparent = material.alphaMode === "BLEND";
-      const batchId = transparent ? mesh.name : key + "/" + p.material + "/" + part;
       const {min, max} = doc.accessors[attr.POSITION];
       check([...min, ...max].every(Number.isFinite));
       const box = {key, part, transparent, mid: min.map((v, i) => (v + max[i]) / 2),
                    half: min.map((v, i) => (max[i] - v) / 2)};
+      if (part === "mounts") box.sample = fixingSample(mesh.name, box.mid);
+      const batchId = transparent || box.sample ? mesh.name : key + "/" + p.material + "/" + part;
       bounds.push(box);
       if (!batches.has(batchId)) batches.set(batchId, {key, part, material, transparent, box, meshes: []});
       batches.get(batchId).meshes.push({pos, norm, uv, indices, box});
@@ -445,12 +454,10 @@ function renderer(gl, model, dispose) {
   gl.enable(gl.CULL_FACE);
   gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
-  const opaque = model.batches.filter(b => !b.transparent);
-  const glass = model.batches.filter(b => b.transparent);
-  const {bounds} = model;
+  let bounds, opaque, glass, visiblePart;
   let previous, sun, selected, firstDraw = true;
   function paint(batch, u, offsets) {
-    const [x,y,z,turn=0] = offsets[batch.key];
+    const [x,y,z,turn=0] = visiblePart === "mounts" ? batch.box.sample : offsets[batch.key];
     gl.uniform3f(u.offset, x,y,z);
     gl.uniform1f(u.angle, turn);
     if (u === main) {
@@ -466,8 +473,25 @@ function renderer(gl, model, dispose) {
     }
     gl.drawElements(gl.TRIANGLES, batch.count, gl.UNSIGNED_INT, batch.offset);
   }
-  return (progress, yaw, pitch, zoom, horizontal, vertical, part) => {
-    selected = part;
+  return (progress, yaw, pitch, zoom, horizontal, vertical, part, isolated) => {
+    // Both shadow and colour passes must use exactly the same geometry.
+    // Shared GPU buffers stay resident when switching between parts.
+    const filter = isolated ? part : "";
+    if (filter !== visiblePart) {
+      visiblePart = filter;
+      // Include the fitted headshell and the two panel instruments in context.
+      const visible = item => filter === "mounts" ? (item.box || item).sample :
+        !filter || item.part === filter || (filter === "tonearm" && item.part === "pickup") ||
+        (filter === "controls" && (item.part === "screen" || item.part === "volume"));
+      bounds = model.bounds.filter(visible);
+      if (filter === "mounts") {
+        bounds = bounds.map(box => ({...box, mid:box.mid.map((x, i) => x+box.sample[i])}));
+      }
+      opaque = model.batches.filter(b => !b.transparent && visible(b));
+      glass = model.batches.filter(b => b.transparent && visible(b));
+      previous = undefined;
+    }
+    selected = isolated ? "" : part;
     const offsets = separation(progress);
     if (progress !== previous) {
       sun = camera(bounds, offsets, -.82, 1.03, 1, .95);
@@ -487,16 +511,18 @@ function renderer(gl, model, dispose) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0,0,w,h);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.disable(gl.CULL_FACE);
-    gl.enable(gl.BLEND);
-    gl.depthMask(false);
-    gl.useProgram(ground.p);
-    gl.uniformMatrix4fv(ground.projection, false, lens.matrix);
-    gl.uniform1f(ground.floorY, offsets.feet[1]);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    gl.enable(gl.CULL_FACE);
-    gl.disable(gl.BLEND);
-    gl.depthMask(true);
+    if (!isolated) {
+      gl.disable(gl.CULL_FACE);
+      gl.enable(gl.BLEND);
+      gl.depthMask(false);
+      gl.useProgram(ground.p);
+      gl.uniformMatrix4fv(ground.projection, false, lens.matrix);
+      gl.uniform1f(ground.floorY, offsets.feet[1]);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.enable(gl.CULL_FACE);
+      gl.disable(gl.BLEND);
+      gl.depthMask(true);
+    }
     gl.useProgram(main.p);
     gl.uniformMatrix4fv(main.projection, false, lens.matrix);
     gl.uniformMatrix4fv(main.shadow, false, sun.matrix);
@@ -533,7 +559,7 @@ export async function createViewer(canvas, url) {
   const originalTouch = canvas.style.touchAction;
   let draw, frame = 0, progress = 0, yaw = 0, pitch = 0, disposed = false, previous;
   let saved, moving = false, zoom = 1, horizontal = 0, vertical = 0;
-  let projection, selected = "", tap;
+  let projection, selected = "", tap, assemblyView;
   const parts = new Set(model.bounds.map(box => box.part));
   const pointers = new Map();
 
@@ -567,7 +593,8 @@ export async function createViewer(canvas, url) {
     if (!width || !height) return;
     const scale = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1800000 / (width*height)));
     const w = Math.max(1, Math.round(width*scale)), h = Math.max(1, Math.round(height*scale));
-    const state = [w, h, progress, yaw, pitch, zoom, horizontal, vertical, selected];
+    const isolated = Boolean(assemblyView);
+    const state = [w, h, progress, yaw, pitch, zoom, horizontal, vertical, selected, isolated];
     if (previous && state.every((x, i) => previous[i] === x)) return;
     previous = state;
     if (canvas.width !== w || canvas.height !== h) {
@@ -575,9 +602,11 @@ export async function createViewer(canvas, url) {
       canvas.height = h;
     }
     const portrait = clamp(1 - width/height, 0, .6);
-    projection = draw(progress, .48 - .21*progress + yaw,
-      clamp(.55 - .25*progress + pitch + portrait*.5*(1-progress), .06, 1.46),
-      zoom, horizontal, vertical, selected);
+    const azimuth = isolated ? yaw : .48 - .21*progress + yaw;
+    const elevation = isolated ? pitch :
+      clamp(.55 - .25*progress + pitch + portrait*.5*(1-progress), .06, 1.46);
+    projection = draw(isolated ? 0 : progress, azimuth, elevation,
+      zoom, horizontal, vertical, selected, isolated);
   }
   function resize() {
     if (!disposed && !frame) frame = requestAnimationFrame(() => {
@@ -586,13 +615,33 @@ export async function createViewer(canvas, url) {
   }
   function notify() {
     canvas.classList.toggle("move", moving);
-    canvas.dispatchEvent(new CustomEvent("viewchange", {detail:{zoom, moving, selected}}));
+    canvas.dispatchEvent(new CustomEvent("viewchange", {
+      detail:{zoom, moving, selected, isolated:Boolean(assemblyView)}
+    }));
   }
   function highlight(part) {
     if (!saved) return;
     selected = parts.has(part) ? part : "";
+    if (assemblyView) {
+      if (!selected) isolate(false);
+      else reset();
+      return;
+    }
     notify();
     resize();
+  }
+  function isolate(active) {
+    if (!saved || active === Boolean(assemblyView) || (active && !selected)) return;
+    releasePointers();
+    if (active) {
+      assemblyView = {yaw, pitch, zoom, horizontal, vertical, moving};
+      reset();
+    } else {
+      ({yaw, pitch, zoom, horizontal, vertical, moving} = assemblyView);
+      assemblyView = null;
+      notify();
+      resize();
+    }
   }
   function pan(x, y) {
     const limit = (zoom - 1)/2;
@@ -624,6 +673,7 @@ export async function createViewer(canvas, url) {
       saved = null;
     }
     canvas.style.touchAction = active ? "none" : "pan-y pinch-zoom";
+    assemblyView = null;
     selected = "";
     moving = false;
     zoom = 1;
@@ -631,8 +681,18 @@ export async function createViewer(canvas, url) {
     notify();
   }
   function reset() {
-    yaw = pitch = 0;
-    selected = "";
+    if (assemblyView) {
+      // Look towards each working face, including the rear power jack and stylus.
+      [yaw, pitch] = ({
+        controller:[.2, 1.04], belt:[.22, .98], power:[2.64, .3],
+        pickup:[.64, -.4], speaker:[.34, .18], controls:[.35, .21],
+        screen:[.43, .14], volume:[.61, .29], tonearm:[-.08, .71],
+        lights:[-.26, -.94], base:[.43, -.57], mounts:[.26, -.32]
+      })[selected] || [.5, .52];
+    } else {
+      yaw = pitch = 0;
+      selected = "";
+    }
     moving = false;
     zoom = 1;
     pan(0, 0);
@@ -642,6 +702,9 @@ export async function createViewer(canvas, url) {
     if (!Number.isFinite(value)) return;
     const next = clamp(value, 0, 1);
     if (progress !== next) { progress = next; resize(); }
+  }
+  function tilt(delta) {
+    pitch = assemblyView ? clamp(pitch+delta, -1.5, 1.5) : clamp(pitch+delta, -.49, 1.16);
   }
   const observer = new ResizeObserver(resize);
   try {
@@ -688,15 +751,14 @@ export async function createViewer(canvas, url) {
       pan(horizontal + dx/box.width, vertical + dy/box.height);
     } else {
       yaw -= dx * 4 / Math.max(box.width, 240);
-      if (saved || e.pointerType !== "touch")
-        pitch = clamp(pitch + dy*.006, -.49, 1.16);
+      if (saved || e.pointerType !== "touch") tilt(dy*.006);
     }
     drag.x = e.clientX;
     drag.y = e.clientY;
     resize();
   });
   on("pointerup", e => {
-    if (tap && projection && saved && pointers.has(e.pointerId) &&
+    if (tap && projection && saved && !assemblyView && pointers.has(e.pointerId) &&
         Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<=5) {
       const rect = canvas.getBoundingClientRect();
       const part = pick(model, projection,
@@ -723,8 +785,8 @@ export async function createViewer(canvas, url) {
       case "0": if (!saved) return; reset(); break;
       case "ArrowLeft": yaw -= .15; break;
       case "ArrowRight": yaw += .15; break;
-      case "ArrowUp": pitch = Math.min(pitch+.1, 1.16); break;
-      case "ArrowDown": pitch = Math.max(pitch-.1, -.49); break;
+      case "ArrowUp": tilt(.1); break;
+      case "ArrowDown": tilt(-.1); break;
       case "Home": reset(); break;
       default: return;
     }
@@ -733,5 +795,5 @@ export async function createViewer(canvas, url) {
     resize();
   });
   observer.observe(canvas);
-  return {setProgress, reset, resize, destroy, inspect, zoomBy, togglePan, highlight, parts};
+  return {setProgress, reset, resize, destroy, inspect, zoomBy, togglePan, highlight, isolate, parts};
 }

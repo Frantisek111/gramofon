@@ -8,6 +8,7 @@ const dialog = $('#inspector');
 const slider = $('#separation');
 const inspect = $('#inspect');
 const partMenu = $('#part');
+const detailLinks = [...document.querySelectorAll('.detailLink')];
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const languages = document.querySelectorAll('[data-lang]');
 const texts = [...document.querySelectorAll('[data-cs]')].map(node => {
@@ -78,6 +79,9 @@ const parts = {
   mounts: ['Mounting hardware', 'Spojovací materiál', 'Six floor screws · four PCB spacers', 'Šest šroubů dna · čtyři sloupky řídicí desky']
 };
 
+const choices = Object.keys(parts);
+let isolated = false;
+let assemblyAmount = 0;
 let lang = 'en';
 let shot = 0;
 let stage = 0;
@@ -150,6 +154,7 @@ function translate(code) {
     else item.node.textContent = item[code];
   }
   for (const button of languages) button.setAttribute('aria-pressed', button.dataset.lang === lang);
+  for (const link of detailLinks) link.href = '?lang='+lang+link.hash;
   const picked = partMenu.value;
   partMenu.replaceChildren(new Option(local('Tap or choose a part', 'Vyberte součást'), ''));
   for (const [id, [en, cs]] of Object.entries(parts)) partMenu.add(new Option(local(en, cs), id));
@@ -225,6 +230,7 @@ function fail() {
   state = 'failed';
   if (dialog.open) dialog.close();
   inspect.hidden = true;
+  for (const link of detailLinks) link.hidden = true;
   viewer?.destroy();
   viewer = null;
   canvas.hidden = true;
@@ -237,7 +243,7 @@ async function load() {
   // A missing module, unavailable WebGL or failed model request must leave
   // the language switch, stage buttons and local photography usable.
   try {
-    const {createViewer} = await import('./viewer.js?v=3');
+    const {createViewer} = await import('./viewer.js?v=5');
     canvas.hidden = false;
     const instance = await createViewer(canvas, './assets/Gramofon.glb');
     if (state === 'failed') return instance.destroy();
@@ -248,32 +254,58 @@ async function load() {
     still.hidden = true;
     $('#homeView').hidden = false;
     inspect.hidden = typeof dialog.showModal !== 'function';
+    for (const link of detailLinks) link.hidden = inspect.hidden;
     updateStage();
+    const part = linkedPart();
+    if (part && aligned(offset())) openInspection(inspect, part);
   } catch { fail(); }
 }
 
 // The same WebGL context is used at both sizes. A detached inspection has
 // its own separation amount and camera so the page keeps its scroll position.
 function updateInspection() {
-  const fraction = slider.valueAsNumber / 1000;
-  const i = Math.round(fraction * last);
-  const name = local(stages[i][1], stages[i][2]);
-  $('#inspectorTitle').textContent = name;
-  $('#inspectNumber').textContent = number(i) + ' / ' + number(last);
-  slider.style.setProperty('--amount', fraction*100+'%');
-  slider.setAttribute('aria-valuetext', name+' · '+Math.round(fraction*100)+'%');
-  const moving = $('#move').getAttribute('aria-pressed') === 'true';
   const detail = parts[partMenu.value];
-  const caption = detail ? local(detail[2], detail[3])
+  const end = isolated ? choices.length-1 : last;
+  const fraction = slider.valueAsNumber / Number(slider.max);
+  const i = Math.round(fraction * end);
+  const name = isolated ? local(detail[0], detail[1]) : local(stages[i][1], stages[i][2]);
+  $('#inspectorTitle').textContent = isolated ? local('Part detail','Detail součásti') : name;
+  $('#inspectNumber').textContent = number(i) + ' / ' + number(end);
+  $('#solo').hidden = !detail;
+  $('#solo').textContent = isolated ? local('Assembly','Sestava') : local('Isolate','Oddělit');
+  $('#solo').setAttribute('aria-label', isolated ? local('Back to assembly','Zpět k sestavě')
+    : local('Isolate selected part','Oddělit vybranou součást'));
+  slider.style.setProperty('--amount', fraction*100+'%');
+  slider.setAttribute('aria-valuetext', isolated ? name : name+' · '+Math.round(fraction*100)+'%');
+  slider.setAttribute('aria-label', isolated ? local('Choose a part','Vybrat součást')
+    : local('Assembly separation','Rozložení gramofonu'));
+  for (const [button, label] of [
+    [$('#layerBack'), isolated ? local('Previous part','Předchozí součást') : local('Previous stage','Předchozí vrstva')],
+    [$('#layerNext'), isolated ? local('Next part','Další součást') : local('Next stage','Další vrstva')]
+  ]) {
+    button.title = label;
+    button.setAttribute('aria-label', label);
+  }
+  const moving = $('#move').getAttribute('aria-pressed') === 'true';
+  const caption = isolated && partMenu.value === 'mounts'
+    ? local('Samples for the floor, controller, amplifier and driver',
+            'Ukázky pro dno, řídicí desku, zesilovač a budič')
+    : detail ? local(detail[2], detail[3])
     : moving ? local('Drag to pan. Slide to separate.', 'Tažením posouváte model. Posuvníkem jej rozložíte.')
     : local('Drag to rotate. Pinch or use + to zoom.', 'Tažením otáčíte. Přibližte dvěma prsty nebo tlačítkem +.');
   if ($('#inspectHint').textContent !== caption) $('#inspectHint').textContent = caption;
   $('#layerBack').disabled = fraction === 0;
   $('#layerNext').disabled = fraction === 1;
-  viewer?.setProgress(fraction);
+  if (!isolated) viewer?.setProgress(fraction);
 }
 
 function layer(direction) {
+  if (isolated) {
+    const index = slider.valueAsNumber + direction;
+    viewer.highlight(choices[index]);
+    if (index === 0 || index === choices.length-1) slider.focus({preventScroll:true});
+    return;
+  }
   const value = slider.valueAsNumber * last / 1000;
   const next = direction > 0 ? Math.floor(value)+1 : Math.ceil(value)-1;
   slider.valueAsNumber = clamp(next/last) * 1000;
@@ -281,20 +313,49 @@ function layer(direction) {
   if (!next || next === last) slider.focus({preventScroll:true});
 }
 
-inspect.onclick = () => {
-  if (!viewer || dialog.open) return;
+function linkedPart(hash=location.hash) {
+  const key = hash.startsWith('#part=') ? hash.slice(6) : '';
+  return Object.hasOwn(parts, key) ? key : '';
+}
+
+// Keep a shareable part URL during inspection without adding a history entry
+// for every slider step. Returning restores the caller's original section.
+function partLink(id) {
+  const link = new URL(location.href);
+  link.hash = id ? '#part='+id : returnPoint.hash;
+  if (id) link.searchParams.set('lang', lang);
+  if (link.href !== location.href) {
+    try { history.replaceState(history.state, '', link); } catch { /* Optional inside sandboxed frames. */ }
+  }
+}
+
+function openInspection(trigger, part) {
+  if (!viewer || inspect.hidden || dialog.open) return;
   const top = offset();
-  returnPoint = {top, pinned: aligned(top)};
+  returnPoint = {top, pinned: aligned(top), trigger, hash: linkedPart() ? '#exploded' : location.hash};
+  isolated = false;
+  slider.max = 1000;
   slider.valueAsNumber = Math.round(progress * 1000);
   dialog.showModal();
   root.classList.add('inspecting');
   $('.inspectModel').append(canvas);
   canvas.setAttribute('aria-describedby', 'inspectHint inspectKeys');
   viewer.inspect(true);
+  if (part) {
+    viewer.highlight(part);
+    viewer.isolate(true);
+  }
   updateInspection();
   canvas.focus({preventScroll:true});
+}
+inspect.onclick = () => openInspection(inspect);
+for (const link of detailLinks) link.onclick = event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+  event.preventDefault();
+  openInspection(link, linkedPart(link.hash));
 };
 dialog.addEventListener('close', () => {
+  if (linkedPart()) partLink('');
   root.classList.remove('inspecting');
   inspect.before(canvas);
   canvas.removeAttribute('aria-describedby');
@@ -303,10 +364,19 @@ dialog.addEventListener('close', () => {
   const target = returnPoint.pinned ? -progress*range() : returnPoint.top;
   scrollBy({top:offset()-target, behavior:'instant'});
   viewer?.resize();
-  (viewer ? inspect : track.children[stage]).focus({preventScroll:true});
+  (viewer ? returnPoint.trigger : track.children[stage]).focus({preventScroll:true});
 });
-canvas.addEventListener('viewchange', ({detail:{zoom, moving, selected}}) => {
+canvas.addEventListener('viewchange', ({detail:{zoom, moving, selected, isolated:single}}) => {
   if (!dialog.open) return;
+  if (single !== isolated || (single && selected !== linkedPart()))
+    partLink(single ? selected : '');
+  if (single !== isolated) {
+    if (single) assemblyAmount = slider.valueAsNumber;
+    slider.max = single ? choices.length-1 : 1000;
+    if (!single) slider.valueAsNumber = assemblyAmount;
+    isolated = single;
+  }
+  if (isolated) slider.valueAsNumber = choices.indexOf(selected);
   partMenu.value = selected;
   $('#zoomValue').textContent = Math.round(zoom*100)+'%';
   $('#zoomOut').disabled = $('#move').disabled = zoom === 1;
@@ -321,8 +391,9 @@ $('#move').onclick = () => viewer?.togglePan();
 $('#fit').onclick = () => viewer?.reset();
 $('#layerNext').onclick = () => layer(1);
 $('#layerBack').onclick = () => layer(-1);
-slider.oninput = updateInspection;
+slider.oninput = () => isolated ? viewer.highlight(choices[slider.valueAsNumber]) : updateInspection();
 partMenu.onchange = () => viewer?.highlight(partMenu.value);
+$('#solo').onclick = () => viewer?.isolate(!isolated);
 
 root.classList.add('js');
 stages.forEach((_, i) => {
@@ -369,13 +440,15 @@ motion.addEventListener('change', layout);
 window.addEventListener('resize', layout);
 window.addEventListener('pageshow', layout);
 window.addEventListener('scroll', syncScroll, {passive: true});
-function openExplodedLink() {
-  if (location.hash !== '#exploded' || dialog.open) return;
+function openModelLink() {
+  const part = linkedPart();
+  if ((!part && location.hash !== '#exploded') || dialog.open) return;
   scene.scrollIntoView({block:'start', behavior:'instant'});
   select(last);
+  if (part) openInspection(inspect, part);
 }
-window.addEventListener('hashchange', openExplodedLink);
-window.addEventListener('pageshow', event => { if (!event.persisted) openExplodedLink(); });
+window.addEventListener('hashchange', openModelLink);
+window.addEventListener('pageshow', event => { if (!event.persisted) openModelLink(); });
 
 const near = new IntersectionObserver(entries => {
   if (entries.some(entry => entry.isIntersecting)) {
