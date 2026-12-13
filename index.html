@@ -18,22 +18,38 @@
   <link  rel="icon" href="./mark.svg">
   <link  rel="preload" as="image" href="./assets/Cover.webp" media="(min-width: 760px) and (min-aspect-ratio: 9/10), (min-aspect-ratio: 6/5)" fetchpriority="high">
   <link  rel="preload" as="image" href="./assets/Tall.webp" media="(max-width: 759px) and (max-aspect-ratio: 6/5), (max-aspect-ratio: 9/10)" fetchpriority="high">
-  <script type="module" crossorigin src="./assets/index-D5CvSZXL.js"></script>
+  <link  rel="alternate" type="video/mp4" hreflang="en" href="https://raw.githubusercontent.com/Frantisek111/gramofon/ccd0b8ef06d71894f3d5ef978a6f18cd3f8e80ea/assets/Nocturne.mp4">
+  <link  rel="alternate" type="video/mp4" hreflang="cs" href="https://raw.githubusercontent.com/Frantisek111/gramofon/ccd0b8ef06d71894f3d5ef978a6f18cd3f8e80ea/assets/Nocturne-CS.mp4">
+  <script type="module" crossorigin src="./assets/index-MJBzVcfr.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/motion-B-DRy4fd.js">
   <link rel="stylesheet" crossorigin href="./assets/index-C489s-gs.css">
 </head>
 <body id="top">
-  <div id="root"></div>
-  <noscript>
-    <main style="max-width:68rem;margin:auto;padding:1.75rem;font:1.125rem/1.5 system-ui">
-      <h1>Nocturne MP 250</h1>
-      <p>A belt-drive turntable concept for 250 mm records with a clear acrylic deck and sides. Enable JavaScript for the interactive model.</p>
-      <p lang="cs">Návrh gramofonu pro desky o průměru 250 mm s řemínkovým pohonem a průhlednou akrylátovou skříní. Pro interaktivní model zapněte JavaScript.</p>
-      <p><a vite-ignore href="./assets/Nocturne.mp4" download>Download the film (English, MP4, 0:32)</a><br>
-        <a lang="cs" vite-ignore href="./assets/Nocturne-CS.mp4" download>Stáhnout film (česky, MP4, 0:32)</a></p>
-      <img  width="100%" src="./assets/Studio.webp" alt="Nocturne MP 250">
-      <img  width="100%" src="./assets/Layer05.jpg" alt="Exploded view · Rozložená sestava">
+  <div id="root">
+    <main id="first-view" style="min-height:100vh;background:#f5f4ef;color:#191a18;font:normal 1rem/1.45 system-ui,sans-serif">
+      <div style="max-width:70rem;margin:auto;padding:clamp(20px,4vw,70px)">
+        <h1 style="margin:0;font:500 clamp(2rem,7vw,5.25rem)/1.07 system-ui,sans-serif;letter-spacing:-.05em">Nocturne MP 250</h1>
+        <picture>
+          <source  media="(min-width: 760px) and (min-aspect-ratio: 9/10), (min-aspect-ratio: 6/5)" srcset="./assets/Cover.webp">
+          <img  width="856" height="964" style="width:100%;height:auto;display:block;margin:1.5rem 0" src="./assets/Tall.webp" alt="Nocturne MP 250">
+        </picture>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.5rem">
+          <div lang="en">
+            <p style="margin:0 0 .4rem">A belt-drive turntable for 250 mm records. Clear acrylic sides and deck reveal the mechanism.</p>
+            <a vite-ignore style="display:inline-block;padding:.65rem 0;color:#992d0f;text-decoration:underline;text-underline-offset:.2em" href="https://raw.githubusercontent.com/Frantisek111/gramofon/ccd0b8ef06d71894f3d5ef978a6f18cd3f8e80ea/assets/Nocturne.mp4" download>Download the film · MP4 · 0:32</a>
+          </div>
+          <div lang="cs">
+            <p style="margin:0 0 .4rem">Gramofon pro desky o průměru 250 mm. Průhledné stěny a horní panel z akrylátu odhalují řemínkový pohon.</p>
+            <a vite-ignore style="display:inline-block;padding:.65rem 0;color:#992d0f;text-decoration:underline;text-underline-offset:.2em" href="https://raw.githubusercontent.com/Frantisek111/gramofon/ccd0b8ef06d71894f3d5ef978a6f18cd3f8e80ea/assets/Nocturne-CS.mp4" download>Stáhnout film · MP4 · 0:32</a>
+          </div>
+        </div>
+        <p style="margin:1rem 0;color:#585952;font-size:.875rem">Design visualization · <span lang="cs">Vizualizace návrhu</span></p>
+        <noscript>
+          <img  style="width:100%;height:auto" src="./assets/Layer05.jpg" alt="Exploded view · Rozložená sestava">
+          <p>Enable JavaScript for the interactive model. <span lang="cs">Pro interaktivní model zapněte JavaScript.</span></p>
+        </noscript>
+      </div>
     </main>
-  </noscript>
+  </div>
 </body>
 </html>
