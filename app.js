@@ -1,14 +1,23 @@
+import {armLength, setupStudy} from './study.js?v=6';
+
 const $ = selector => document.querySelector(selector);
 const root = document.documentElement;
 const scene = $('#assembly');
 const canvas = $('canvas');
 const still = $('#still');
 const track = $('.track');
+const measurement = $('.measurement');
 const dialog = $('#inspector');
 const slider = $('#separation');
 const inspect = $('#inspect');
 const partMenu = $('#part');
-const detailLinks = [...document.querySelectorAll('.detailLink')];
+const detailLinks = [...document.querySelectorAll('.partLink')];
+const album = $('#album');
+const filmstrip = $('.filmstrip');
+const header = $('header');
+const menu = $('#menuToggle');
+const sections = Array.from($('#sections').children).map(link => [link, $(link.hash)]);
+const translateStudy = setupStudy();
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const languages = document.querySelectorAll('[data-lang]');
 const texts = [...document.querySelectorAll('[data-cs]')].map(node => {
@@ -21,6 +30,7 @@ const shots = {
     'Nocturne s černou deskou, průhlednou skříní a mosaznými ovladači'],
   Clear: ['Rear view through the acrylic case', 'Pohled zezadu skrz akrylovou skříň'],
   Signature: ['Moon and water inlay by the speaker grille', 'Znak měsíce nad hladinou u mřížky reproduktoru'],
+  Controls: ['Brass volume dial and inlaid controls', 'Mosazný ovladač hlasitosti a tlačítka s vykládanými symboly'],
   Arm: ['Tonearm above the record', 'Raménko nad deskou'],
   Drive: ['Flat belt and motor pulley under the platter', 'Plochý řemínek a řemenice motoru pod talířem'],
   Interior: ['Controller, driver and amplifier on the base', 'Řídicí deska, budič a zesilovač na základně']
@@ -29,11 +39,13 @@ const gallery = [
   ['Gramofon', 'Front view', 'Pohled zepředu'],
   ['Clear', 'Rear view', 'Pohled zezadu'],
   ['Signature', 'Signature', 'Znak modelu'],
+  ['Controls', 'Volume dial', 'Ovladač hlasitosti'],
+  ['Arm', 'Tonearm', 'Raménko'],
   ['Drive', 'Belt drive', 'Řemínkový pohon'],
   ['Interior', 'Inside the case', 'Vnitřní uspořádání']
 ];
 const stages = [
-  ['Gramofon', 'The assembly', 'Celá sestava',
+  ['Gramofon', 'The clear case', 'Průhledná skříň',
     'A clear deck and four transparent sides reveal the structure above the black wooden base.',
     'Průhledná horní deska i všechny čtyři stěny odhalují konstrukci nad černou dřevěnou základnou.'],
   ['Arm', 'The record', 'Deska MP',
@@ -50,6 +62,13 @@ const stages = [
     'Na odnímatelné základně je řídicí deska s modulem Pico 2, samostatný budič motoru a mono zesilovač předního reproduktoru.']
 ];
 const last = stages.length-1;
+const highlights = [
+  ['walls', 'Case', 'Skříň', 'Inspect the clear sides', 'Prohlédnout průhledné stěny'],
+  ['record', 'Record', 'Deska', 'Inspect the record', 'Prohlédnout desku'],
+  ['belt', 'Drive', 'Pohon', 'Inspect the belt drive', 'Prohlédnout řemínkový pohon'],
+  ['tonearm', 'Tonearm', 'Raménko', 'Inspect the tonearm', 'Prohlédnout raménko'],
+  ['controller', 'Electronics', 'Elektronika', 'Inspect the controller', 'Prohlédnout řídicí desku']
+];
 // Labels and measured design details for keyboard selection and mesh hits.
 // The stage text describes the broader sequence independently.
 const parts = {
@@ -88,6 +107,7 @@ let stage = 0;
 let progress = 0;
 let stageAligned = false;
 let viewer;
+let reading;
 let returnPoint;
 let state = 'loading';
 const local = (en, cs) => lang === 'cs' ? cs : en;
@@ -106,19 +126,27 @@ function showPhoto(i) {
   $('#viewCaption').textContent = local(en, cs);
   $('#viewNumber').textContent = number(shot);
   $('#viewTotal').textContent = number(gallery.length-1);
-  $('.meter').style.setProperty('--fill', (shot+1)*100/gallery.length + '%');
+  Array.from(filmstrip.children).forEach((thumb, index) => {
+    thumb.setAttribute('aria-label', local(gallery[index][1], gallery[index][2]));
+    thumb.setAttribute('aria-current', index === shot);
+  });
 }
 
 function instruction() {
   if (state === 'loading') return local('Loading the 3D model…', 'Načítá se 3D model…');
   if (state === 'failed') return local('3D unavailable. Showing still views.', '3D není dostupné. Zobrazeny jsou snímky.');
   return scene.classList.contains('scroll-scene')
-    ? local('Scroll to separate. Drag to rotate.', 'Posouváním rozložíte. Tažením otočíte.')
-    : local('Select a stage. Drag to rotate.', 'Vyberte vrstvu. Tažením otočíte.');
+    ? local('Scroll to separate. Drag to rotate. Tap a part to inspect it.',
+            'Posouváním rozložíte. Tažením otočíte. Klepnutím prozkoumáte součást.')
+    : local('Select a stage. Drag to rotate. Tap a part to inspect it.',
+            'Vyberte vrstvu. Tažením otočíte. Klepnutím prozkoumáte součást.');
 }
 
 function updateStage() {
   const [name, title, titleCs, copy, copyCs] = stages[stage];
+  const [id, , , en, cs] = highlights[stage];
+  $('#stagePart').href = '?lang='+lang+'#part='+id;
+  $('#stagePart span').textContent = local(en, cs);
   $('#stageNumber').textContent = number(stage);
   $('#stageName').textContent = local(title, titleCs);
   $('#stageCopy').textContent = local(copy, copyCs);
@@ -138,6 +166,7 @@ function updateStage() {
   $('#back').disabled = stage === 0;
   $('#forward').disabled = stage === last;
   Array.from(track.children).forEach((button, i) => {
+    button.lastElementChild.textContent = local(highlights[i][1], highlights[i][2]);
     button.setAttribute('aria-label', number(i) + ' · ' + local(stages[i][1], stages[i][2]));
     if (i === stage) button.setAttribute('aria-current', 'step');
     else button.removeAttribute('aria-current');
@@ -159,6 +188,8 @@ function translate(code) {
   partMenu.replaceChildren(new Option(local('Tap or choose a part', 'Vyberte součást'), ''));
   for (const [id, [en, cs]] of Object.entries(parts)) partMenu.add(new Option(local(en, cs), id));
   partMenu.value = picked;
+  translateStudy(lang);
+  showMeasurement(reading);
   showPhoto(shot);
   updateStage();
   for (const button of document.querySelectorAll('button.round[aria-label]'))
@@ -195,7 +226,19 @@ function select(i) {
 }
 
 function syncScroll() {
-  if (dialog.open) return;
+  if (dialog.open || album.open) return;
+  header.classList.toggle('scrolled', scrollY > 24);
+  const marker = header.offsetHeight + 0.3*innerHeight;
+  const atEnd = scrollY+innerHeight >= root.scrollHeight-2;
+  const current = atEnd ? sections.at(-1) : sections.find(([, section]) => {
+    const rect = section.getBoundingClientRect();
+    return rect.top <= marker && rect.bottom > marker;
+  });
+  for (const [link] of sections) {
+    if (link === current?.[0]) {
+      if (!link.hasAttribute('aria-current')) link.setAttribute('aria-current', 'location');
+    } else link.removeAttribute('aria-current');
+  }
   const top = offset();
   stageAligned = aligned(top);
   if (!scene.classList.contains('scroll-scene')) return;
@@ -231,6 +274,7 @@ function fail() {
   if (dialog.open) dialog.close();
   inspect.hidden = true;
   for (const link of detailLinks) link.hidden = true;
+  showMeasurement(null);
   viewer?.destroy();
   viewer = null;
   canvas.hidden = true;
@@ -239,11 +283,43 @@ function fail() {
   updateStage();
 }
 
+// The drawing follows the rendered geometry. The label sits in clear space
+// at the edge of the frame. Use the same effective length as the plan view.
+function showMeasurement(sample) {
+  reading = sample;
+  measurement.hidden = !sample;
+  if (!sample) return;
+  const {index, width, height, x, y, mm, opacity} = sample;
+  const onLeft = index === 1 || index === 2;
+  const labels = [
+    local('Wall', 'Stěna')+' · '+mm[0]+' mm',
+    'Ø '+mm[0]+' mm',
+    local('Drum', 'Buben')+' · Ø '+mm[0]+' mm',
+    armLength.toLocaleString(lang, {maximumFractionDigits:2})+' mm',
+    mm[0]+' × '+mm[2]+' mm'
+  ];
+  const tx = onLeft ? 12 : width-12;
+  const ty = Math.max(index === 3 ? 76 : 32, Math.round([.81,.105,.4,.19,.52][index]*height));
+  const elbow = [.81,.20,.205,.835,.80][index]*width;
+  measurement.style.opacity = opacity;
+  const dot = measurement.querySelector('circle');
+  dot.setAttribute('cx', x);
+  dot.setAttribute('cy', y);
+  measurement.querySelector('path').setAttribute('d', 'M'+x+' '+y+' L'+elbow+' '+ty+' H'+tx);
+  const label = measurement.querySelector('span');
+  label.style.top = ty+'px';
+  label.style.left = tx+'px';
+  label.style.transform = index === 0 ? 'translate(-100%, 4px)' :
+    onLeft ? 'translateY(-100%)' : 'translate(-100%, -100%)';
+  if (label.textContent !== labels[index]) label.textContent = labels[index];
+}
+canvas.addEventListener('measurement', event => showMeasurement(event.detail));
+
 async function load() {
   // A missing module, unavailable WebGL or failed model request must leave
   // the language switch, stage buttons and local photography usable.
   try {
-    const {createViewer} = await import('./viewer.js?v=5');
+    const {createViewer} = await import('./viewer.js?v=6');
     canvas.hidden = false;
     const instance = await createViewer(canvas, './assets/Gramofon.glb');
     if (state === 'failed') return instance.destroy();
@@ -264,6 +340,7 @@ async function load() {
 // The same WebGL context is used at both sizes. A detached inspection has
 // its own separation amount and camera so the page keeps its scroll position.
 function updateInspection() {
+  dialog.classList.toggle('isolated', isolated);
   const detail = parts[partMenu.value];
   const end = isolated ? choices.length-1 : last;
   const fraction = slider.valueAsNumber / Number(slider.max);
@@ -349,6 +426,12 @@ function openInspection(trigger, part) {
   canvas.focus({preventScroll:true});
 }
 inspect.onclick = () => openInspection(inspect);
+canvas.addEventListener('partpick', event => openInspection(canvas, event.detail));
+canvas.addEventListener('keydown', event => {
+  if (dialog.open || inspect.hidden || event.repeat || !['Enter', ' '].includes(event.key)) return;
+  event.preventDefault();
+  openInspection(canvas);
+});
 for (const link of detailLinks) link.onclick = event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
   event.preventDefault();
@@ -357,7 +440,7 @@ for (const link of detailLinks) link.onclick = event => {
 dialog.addEventListener('close', () => {
   if (linkedPart()) partLink('');
   root.classList.remove('inspecting');
-  inspect.before(canvas);
+  measurement.before(canvas);
   canvas.removeAttribute('aria-describedby');
   viewer?.inspect(false);
   // Refit if the phone rotated or the language changed during inspection.
@@ -398,6 +481,9 @@ $('#solo').onclick = () => viewer?.isolate(!isolated);
 root.classList.add('js');
 stages.forEach((_, i) => {
   const button = document.createElement('button');
+  const index = document.createElement('span');
+  index.textContent = number(i);
+  button.append(index, document.createElement('span'));
   button.addEventListener('click', () => select(i));
   track.append(button);
 });
@@ -408,12 +494,104 @@ for (const button of languages) button.addEventListener('click', () => {
   link.searchParams.set('lang', lang);
   try { history.replaceState(history.state, '', link); } catch { /* Optional inside sandboxed frames. */ }
 });
+// The room and camera are fixed. Only the six light bars differ.
+const lights = $('#lights');
+const unlit = $('#unlit');
+function checkCover() {
+  const cover = $('#coverPhoto');
+  const ready = cover.complete && cover.naturalWidth && unlit.complete && unlit.naturalWidth;
+  lights.disabled = !ready;
+  if (cover.complete && !cover.naturalWidth && !cover.classList.contains('alternate')) {
+    cover.parentNode.querySelector('source')?.remove();
+    cover.src = url('Gramofon');
+    cover.classList.add('alternate');
+  }
+  lights.hidden = cover.classList.contains('alternate') || (unlit.complete && !unlit.naturalWidth);
+  if (lights.hidden) {
+    $('.room').classList.remove('off');
+    lights.setAttribute('aria-checked', 'true');
+  }
+}
+for (const image of [unlit, $('#coverPhoto')]) {
+  image.addEventListener('load', checkCover);
+  image.addEventListener('error', checkCover);
+}
+checkCover();
+lights.onclick = () => {
+  const off = $('.room').classList.toggle('off');
+  lights.setAttribute('aria-checked', !off);
+};
+
+function toggleNavigation(open) {
+  header.classList.toggle('expanded', open);
+  menu.setAttribute('aria-expanded', open);
+  menu.querySelector('use').setAttribute('href', open ? '#close' : '#menu');
+}
+menu.onclick = () => toggleNavigation(!header.classList.contains('expanded'));
+document.addEventListener('click', event => {
+  if (!header.classList.contains('expanded') || event.composedPath().includes(menu)) return;
+  if (!event.target.closest('header .languages')) toggleNavigation(false);
+});
+header.addEventListener('focusout', event => {
+  if (event.relatedTarget && !header.contains(event.relatedTarget)) toggleNavigation(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && header.classList.contains('expanded')) {
+    toggleNavigation(false);
+    menu.focus({preventScroll:true});
+  }
+});
+matchMedia('(max-width: 760px)').addEventListener('change', () => toggleNavigation(false));
+
+function openAlbum() {
+  // Avoid fetching the high-resolution gallery on the first screen.
+  if (!filmstrip.children.length) {
+    gallery.forEach(([stem], i) => {
+      const button = document.createElement('button');
+      const img = document.createElement('img');
+      img.alt = '';
+      img.src = url(stem);
+      button.append(img);
+      button.onclick = () => showPhoto(i);
+      filmstrip.append(button);
+    });
+  }
+  showPhoto(shot);
+  album.showModal();
+  root.classList.add('inspecting');
+  $('#galleryClose').focus({preventScroll:true});
+}
+$('#galleryOpen').hidden = typeof album.showModal !== 'function';
+$('#galleryOpen').onclick = openAlbum;
+$('#galleryClose').onclick = () => album.close();
+album.addEventListener('close', () => {
+  root.classList.remove('inspecting');
+  // A native dialog may already have restored focus, and the next tap
+  // may have moved on to the mobile menu before this queued event runs.
+  if (document.activeElement === document.body || album.contains(document.activeElement))
+    $('#galleryOpen').focus({preventScroll:true});
+});
+const portrait = $('.portrait');
+let swipe;
+portrait.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  swipe = {x:event.clientX, y:event.clientY};
+  portrait.setPointerCapture(event.pointerId);
+});
+portrait.addEventListener('pointerup', event => {
+  if (!swipe || !event.isPrimary) return;
+  const dx = event.clientX-swipe.x;
+  if (Math.abs(dx) > Math.max(40, 1.4*Math.abs(event.clientY-swipe.y))) showPhoto(shot+(dx < 0 ? 1 : -1));
+});
+portrait.addEventListener('lostpointercapture', () => { swipe = null; });
+portrait.ondragstart = () => false;
 $('#prev').onclick = () => showPhoto(shot-1);
 $('#next').onclick = () => showPhoto(shot+1);
 $('.gallery').addEventListener('keydown', event => {
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
   event.preventDefault();
   showPhoto(shot+(event.key === 'ArrowLeft' ? -1 : 1));
+  if (filmstrip.contains(document.activeElement)) filmstrip.children[shot].focus({preventScroll:true});
 });
 function step(button, delta) {
   const focused = document.activeElement === button;
@@ -447,13 +625,26 @@ function openModelLink() {
   select(last);
   if (part) openInspection(inspect, part);
 }
+$('.explodeLink').addEventListener('click', () => {
+  if (location.hash === '#exploded') openModelLink();
+});
 window.addEventListener('hashchange', openModelLink);
 window.addEventListener('pageshow', event => { if (!event.persisted) openModelLink(); });
 
-const near = new IntersectionObserver(entries => {
-  if (entries.some(entry => entry.isIntersecting)) {
-    near.disconnect();
-    load();
-  }
-}, {rootMargin: '400px'});
-near.observe(scene);
+// Keep the full GLB off the critical path. Load once a visitor approaches
+// the instrument, focuses the main action or follows a direct link.
+let started = false;
+function approach() {
+  if (started) return;
+  started = true;
+  near?.disconnect();
+  load();
+}
+const near = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+  if (entries.some(entry => entry.isIntersecting)) approach();
+}, {rootMargin:'-82px 0px -2px'}) : null;
+if (near) {
+  near.observe(scene);
+  near.observe($('#details'));
+  for (const type of ['pointerenter','focus','click']) $('.action').addEventListener(type, approach, {once:true});
+} else approach();

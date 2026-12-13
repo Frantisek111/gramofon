@@ -191,7 +191,7 @@ async function modelData(url) {
       const transparent = material.alphaMode === "BLEND";
       const {min, max} = doc.accessors[attr.POSITION];
       check([...min, ...max].every(Number.isFinite));
-      const box = {key, part, transparent, mid: min.map((v, i) => (v + max[i]) / 2),
+      const box = {name:mesh.name, key, part, transparent, mid: min.map((v, i) => (v + max[i]) / 2),
                    half: min.map((v, i) => (max[i] - v) / 2)};
       if (part === "mounts") box.sample = fixingSample(mesh.name, box.mid);
       const batchId = transparent || box.sample ? mesh.name : key + "/" + p.material + "/" + part;
@@ -296,7 +296,7 @@ uniform mat4 shadow;
 uniform sampler2DShadow depthMap;
 uniform sampler2D artwork;
 uniform vec4 base;
-uniform float metal, rough, emphasis;
+uniform float metal, rough, emphasis, reflector;
 uniform int mapKind;
 out vec4 color;
 
@@ -345,12 +345,31 @@ void main(){
     color=vec4(surface,alpha);
     return;
   }
+  // A low reflector gives thin dark details a visible edge in isolation.
+  if(reflector>0. && metal<.5 && mapKind<2){
+    float side=1.-abs(n.y);
+    float panelEdge=1.-smoothstep(.14,.92,abs(refl.y-.04));
+    studio+=reflector*vec3(.88,.94,1.)*(.44+side*.85+panelEdge*1.35);
+  }
   float key=max(0.,dot(n,light));
   float vis=key>0. ? visibility(n) : 0.;
   vec3 fill=vec3(.30,.34,.40)*(.85+.45*n.y)+vec3(.26,.17,.09)*max(0.,-n.y);
   vec3 diffuse=albedo*(fill+vec3(1.02,.96,.85)*key*vis);
   float spec=pow(max(0.,dot(n,normalize(eye+light))),mix(160.,12.,r));
   vec3 polished=mix(vec3(.034),albedo,metal);
+  if(metal>.5){
+    // Two narrow softboxes and a dark flag make the polished rims readable.
+    // Keep the brushing on the part and fade it below a screen pixel.
+    float u=dot(P,vec3(650.,10700.,410.));
+    float grain=sin(u)*.6+sin(u*1.72)*.4;
+    float brushed=grain*(1.-smoothstep(.75,2.4,fwidth(u)));
+    float card=dot(refl,normalize(vec3(.87,.15,.4)))+P.x*.72+P.z*.23;
+    float feather=.035+.17*r;
+    float rail=1.-smoothstep(.045,.045+feather,abs(card-.38));
+    float flag=1.-smoothstep(.08,.08+feather,abs(card-.13));
+    studio=studio*(1.-.6*flag)+vec3(1.,.95,.89)*(1.26*rail);
+    polished=mix(polished,vec3(1.),.38*edge)*(1.+.075*brushed);
+  }
   vec3 lit=diffuse*(1.-metal*.65)+studio*polished*(1.12-r)*(.65+.45*vis+.25*metal)
       +polished*spec*vis*(1.6-r)+edge*studio*(.21-.11*r)+glow;
   if(mapKind==3){
@@ -529,6 +548,8 @@ function renderer(gl, model, dispose) {
     gl.uniform1i(main.depthMap, 1);
     gl.uniform3fv(main.eye, lens.eye);
     gl.uniform3fv(main.light, sun.eye);
+    const thin = part === "belt" || part === "wiring";
+    gl.uniform1f(main.reflector, isolated ? (thin ? 1 : .16) : 0);
     for (const batch of opaque) paint(batch, main, offsets);
     gl.enable(gl.BLEND);
     gl.depthMask(false);
@@ -549,6 +570,43 @@ function renderer(gl, model, dispose) {
     }
     return {matrix: lens.matrix, offsets};
   };
+}
+
+// Five resting angles. Changing the stage never discards a visitor's orbit.
+const tour = [[.57,.56], [.27,.43], [-.38,.54], [-.19,.36], [.27,.30]];
+function angleAt(progress, axis) {
+  const u = progress*(tour.length-1);
+  const i = Math.min(Math.floor(u), tour.length-2);
+  const t = u-i;
+  return tour[i][axis] + (tour[i+1][axis]-tour[i][axis])*t*t*(3-2*t);
+}
+
+// Anchor each measurement on the named CAD solid. Coordinates are fractions
+// of the half extents, relative to its centre, before the layer transform.
+const callouts = [
+  ["Right acrylic wall", [1,.42,-.9]],
+  ["Reference_MP", [-.65,1,0]],
+  ["Subplatter", [-.96,.97,.2]],
+  ["Tapered_wand", [0,0,0]],
+  ["A1_Controller", [.81,1,.33]]
+];
+
+function projectMeasurement(model, {matrix:m, offsets}, progress, width, height) {
+  const index = Math.round(progress*(tour.length-1));
+  const away = Math.abs(progress-index/(tour.length-1));
+  if (away >= .04 || width < 510 || height < 320 || width/height < 1.12) return;
+  const [name, point] = callouts[index];
+  const box = model.bounds.find(b => b.name === name);
+  if (!box) return;
+  const [dx,dy,dz,angle=0] = offsets[box.key];
+  const c = Math.cos(angle), s = Math.sin(angle);
+  const [u,v,w] = box.mid.map((q,j) => q+box.half[j]*point[j]);
+  const x = c*u + s*w + dx, y = v + dy, z = -s*u + c*w + dz;
+  const px = m[0]*x + m[4]*y + m[8]*z + m[12];
+  const py = m[1]*x + m[5]*y + m[9]*z + m[13];
+  if (Math.abs(px) >= 1 || Math.abs(py) >= 1) return;
+  return {index, width, height, x:(1+px)*width/2, y:(1-py)*height/2,
+          opacity:1-ease((away-.024)/.016), mm:box.half.map(t => Math.round(t*2000))};
 }
 
 export async function createViewer(canvas, url) {
@@ -602,11 +660,16 @@ export async function createViewer(canvas, url) {
       canvas.height = h;
     }
     const portrait = clamp(1 - width/height, 0, .6);
-    const azimuth = isolated ? yaw : .48 - .21*progress + yaw;
+    const azimuth = isolated ? yaw : angleAt(progress, 0) + yaw;
     const elevation = isolated ? pitch :
-      clamp(.55 - .25*progress + pitch + portrait*.5*(1-progress), .06, 1.46);
+      clamp(angleAt(progress, 1) + pitch + portrait*.5*(1-progress), .06, 1.46);
     projection = draw(isolated ? 0 : progress, azimuth, elevation,
       zoom, horizontal, vertical, selected, isolated);
+    // The points have clear sight lines only in the authored camera path.
+    // Hide them on manual orbit, in the enlarged view and between stops.
+    const detail = !saved && !yaw && !pitch ?
+      projectMeasurement(model, projection, progress, width, height) : null;
+    canvas.dispatchEvent(new CustomEvent("measurement", {detail}));
   }
   function resize() {
     if (!disposed && !frame) frame = requestAnimationFrame(() => {
@@ -730,13 +793,15 @@ export async function createViewer(canvas, url) {
   on("pointerdown", e => {
     if ((!saved && !e.isPrimary) || e.button !== 0 || pointers.size >= 2) return;
     pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
-    tap = saved && pointers.size === 1 && !moving ? {x:e.clientX, y:e.clientY} : null;
+    tap = pointers.size === 1 && !moving && !assemblyView ?
+      {x:e.clientX, y:e.clientY, start:e.timeStamp} : null;
     canvas.setPointerCapture(e.pointerId);
   });
   on("pointermove", e => {
     const drag = pointers.get(e.pointerId);
     if (!drag) return;
-    if (tap && Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>5) tap = null;
+    if (tap && Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<=5) return;
+    tap = null;
     const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
     const box = canvas.getBoundingClientRect();
     if (pointers.size === 2) {
@@ -758,12 +823,13 @@ export async function createViewer(canvas, url) {
     resize();
   });
   on("pointerup", e => {
-    if (tap && projection && saved && !assemblyView && pointers.has(e.pointerId) &&
+    if (tap && projection && !assemblyView && pointers.has(e.pointerId) && e.timeStamp-tap.start<600 &&
         Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<=5) {
       const rect = canvas.getBoundingClientRect();
       const part = pick(model, projection,
         (e.clientX-rect.left)*2/rect.width-1, 1-(e.clientY-rect.top)*2/rect.height);
-      highlight(part === selected ? "" : part);
+      if (saved) highlight(part === selected ? "" : part);
+      else if (part) canvas.dispatchEvent(new CustomEvent("partpick", {detail:part}));
     }
     tap = null;
   });
